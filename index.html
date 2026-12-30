@@ -23,6 +23,12 @@ html{-webkit-text-size-adjust:100%}
 .menu-pin nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:8px 12px}
 .menu-pin nav a:hover{color:var(--oro)}
 .dove{color:var(--med);font-size:15px}
+.menu-apri,.volto-mobile,.preview-corto,.sotto-cta,.occhiello-extra{display:none}
+.menu-apri{align-items:center;gap:8px;min-height:44px;padding:0 14px 0 12px;border-radius:999px;border:1px solid rgba(239,195,107,.75);background:#0A0908;color:var(--ink);font:700 13px/1 Barlow,"Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.menu-apri svg{width:18px;height:14px;display:block}
+.volto-mobile{margin:0;position:relative;overflow:hidden}
+.volto-mobile img{width:100%;height:100%;object-fit:cover;object-position:center 16%;display:block}
+.palco>.preview-bar{order:-1;margin:-22px -28px 18px}
 .palco-basso{margin-top:auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(220px,320px);gap:28px;align-items:end}
 .occhiello{margin-bottom:8px}
 .frase{font:600 clamp(28px,3.2vw,40px)/1.15 var(--tit);max-width:22ch;margin:0 0 12px}
@@ -155,9 +161,22 @@ html{-webkit-text-size-adjust:100%}
 .piede-social a{color:var(--oro);display:inline-flex}
 .piede-social svg{width:22px;height:22px}
 @media(max-width:860px){
-  .palco{min-height:0;padding:16px;background:
-    linear-gradient(180deg,rgba(10,9,8,.55) 0%,rgba(10,9,8,.88) 46%,rgba(10,9,8,.94) 100%),
-    url("ritratto.webp") center 12%/cover no-repeat}
+  .palco{min-height:0;padding:0 0 32px;background:#0A0908}
+  .palco>.preview-bar{order:1;margin:0;background:transparent;color:var(--oro);font-size:12.5px;font-weight:600;letter-spacing:.01em;padding:2px 20px 12px}
+  .preview-lungo{display:none}
+  .preview-corto,.occhiello-extra{display:inline}
+  .sotto-cta,.menu-apri{display:flex;align-items:center}
+  .volto-mobile{display:block;order:2;height:min(42vh,320px)}
+  .volto-mobile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,8,.12) 0%,rgba(10,9,8,0) 24%,rgba(10,9,8,.35) 68%,#0A0908 100%)}
+  .menu-pin{order:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:max(12px, env(safe-area-inset-top)) 16px 4px;position:relative;z-index:30;text-align:left}
+  .menu-pin .pillola{border-color:transparent;padding:0;font-size:22px;justify-self:start}
+  .menu-pin .pillola img{height:34px}
+  .dove{display:none}
+  .palco .occhiello{font-size:11.5px;letter-spacing:.06em;white-space:nowrap}
+  .menu-pin nav{display:none;position:absolute;top:calc(100% + 34px);left:16px;right:16px;flex-direction:column;align-items:stretch;gap:2px;background:#17130D;border:1px solid rgba(239,195,107,.45);border-radius:16px;padding:6px;z-index:40}
+  .menu-pin.aperto nav{display:flex}
+  .menu-pin nav a{display:flex;align-items:center;flex:none;width:100%;min-height:48px;justify-content:flex-start;border-radius:12px;padding:8px 14px}
+  .palco-basso{order:3;margin-top:0;padding:2px 20px 0;gap:20px}
   .menu-pin,.palco-basso,.fascia-testa,.fascia-corpo,.contatto,.vetri,.passi-sei,.formule,.quaderni,.chi-grid,.per-chi{grid-template-columns:minmax(0,1fr)}
   .per-chi .mestieri{display:flex;grid-template-columns:none}
   .per-chi .pila{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -172,15 +191,18 @@ html{-webkit-text-size-adjust:100%}
   .per-foto{max-width:420px}
   #chi-sono{padding-block:48px}
   .chi-foto{max-width:420px}
-  .menu-pin{justify-items:stretch;text-align:center;gap:8px}
-  .menu-pin .pillola,.dove{justify-self:center}
-  .menu-pin nav{justify-content:center;width:100%;min-width:0}
-  .menu-pin nav a{min-height:44px;flex:1 1 40%;display:inline-flex;align-items:center;justify-content:center;padding:8px 10px}
   .sotto,.frase,.pin h1,.pin h2,.pin p{overflow-wrap:anywhere}
+  .palco h1 span{border-bottom:3px solid var(--oro);padding-bottom:1px}
+  .frase span{display:block}
+  .sotto-cta{justify-content:center;margin:12px 0 0;color:var(--med);font-size:14px}
+  .sotto-cta::before{content:"✓";color:var(--oro);font-weight:700;margin-right:8px}
+  .palco .azioni .bt::after{content:" →"}
+  .palco .azioni .bt{border-radius:14px;min-height:56px;font-weight:700}
+  .scheda-volante{margin-top:6px}
   .azioni{display:flex;flex-direction:column;gap:10px}
   .azioni .bt{width:100%;min-height:52px}
-  .pin h1{font-size:clamp(34px,9vw,46px);max-width:none}
-  .frase{font-size:clamp(24px,6.4vw,32px);max-width:none}
+  .pin h1{font-size:clamp(40px,11vw,52px);max-width:none}
+  .frase{font-size:clamp(28px,7.2vw,36px);line-height:1.12;max-width:none}
   .fascia{padding:36px max(16px, env(safe-area-inset-right)) 36px max(16px, env(safe-area-inset-left))}
   .preview-bar{font-size:15px;line-height:1.35;padding-top:max(10px, env(safe-area-inset-top));padding-left:max(16px, env(safe-area-inset-left));padding-right:max(16px, env(safe-area-inset-right))}
   .piede-pin{padding-bottom:max(28px, calc(20px + env(safe-area-inset-bottom)))}
@@ -192,12 +214,15 @@ html{-webkit-text-size-adjust:100%}
 </style>
 </head>
 <body class="pin">
-<p class="preview-bar">Copia di prova del 27 dicembre 2026. Non è il sito pubblicato. I pagamenti sono spenti.</p>
 <main>
   <section class="palco" id="inizio">
     <header class="menu-pin">
       <a class="pillola" href="#inizio"><img src="logo.png" alt=""><span>Metodo Maximize</span></a>
-      <nav aria-label="Navigazione della copia di prova">
+      <button class="menu-apri" type="button" aria-expanded="false" aria-controls="menu-prova">
+        <svg viewBox="0 0 18 14" aria-hidden="true"><path d="M0 1.2h18M0 7h18M0 12.8h18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span>Menu</span>
+      </button>
+      <nav id="menu-prova" aria-label="Navigazione della copia di prova">
         <a href="#corsi">I corsi</a>
         <a href="#come-funziona">Come funziona</a>
         <a href="#formule">Le formule</a>
@@ -205,14 +230,17 @@ html{-webkit-text-size-adjust:100%}
       </nav>
       <span class="dove">Foggia</span>
     </header>
+    <p class="preview-bar"><span class="preview-lungo">Copia di prova del 27 dicembre 2026. Non è il sito pubblicato. I pagamenti sono spenti.</span><span class="preview-corto">Versione di prova · Iscrizioni in arrivo</span></p>
+    <figure class="volto-mobile"><img src="ritratto.webp" alt="Maurizio Pizzuto"></figure>
     <div class="palco-basso">
       <div>
-        <p class="occhiello">Maximize Academy</p>
-        <h1>Metodo Maximize</h1>
-        <p class="frase">Prima stai bene tu. Poi crei la relazione. Poi impari a consigliare.</p>
+        <p class="occhiello">Maximize Academy<span class="occhiello-extra"> · Il percorso online</span></p>
+        <h1>Metodo <span>Maximize</span></h1>
+        <p class="frase"><span>Prima stai bene tu.</span> <span>Poi crei la relazione.</span> <span>Poi impari a consigliare.</span></p>
         <p class="sotto">Il percorso online di Maurizio Pizzuto, per chi lavora ogni giorno con i clienti.</p>
         <div class="azioni">
           <a class="bt p" href="#avvisami">Avvisami quando apre</a>
+          <p class="sotto-cta">Nessun impegno.</p>
         </div>
       </div>
       <aside class="scheda-volante">
@@ -639,6 +667,21 @@ if (videoGratis && playerGratis) {
     if (!playerGratis.classList.contains('acceso')) videoGratis.play();
   });
 }
+(function () {
+  var testa = document.querySelector('.menu-pin');
+  var tasto = testa && testa.querySelector('.menu-apri');
+  if (!tasto) return;
+  function chiudi() {
+    testa.classList.remove('aperto');
+    tasto.setAttribute('aria-expanded', 'false');
+  }
+  tasto.addEventListener('click', function () {
+    var aperto = testa.classList.toggle('aperto');
+    tasto.setAttribute('aria-expanded', aperto ? 'true' : 'false');
+  });
+  testa.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', chiudi); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') chiudi(); });
+})();
 </script>
 <script id="aggiorna-prova">
 (function () {
