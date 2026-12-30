@@ -1,0 +1,86 @@
+:root{color-scheme:dark;--bg:#0A0908;--su:#17130D;--ink:#F4F0E8;--med:#CFC2A6;--oro:#EFC36B;--riga:#4A3B20;--tit:"Barlow Condensed",Bahnschrift,"Arial Narrow",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1120px;margin-inline:auto;padding-inline:20px}
+.preview-bar{background:var(--oro);color:#17110A;font-weight:700;text-align:center;padding:8px 16px;font-size:15px}
+h1,h2,h3{font-family:var(--tit);line-height:1.08;text-wrap:balance;margin:0 0 14px}
+h1{font-size:clamp(44px,7vw,76px);color:var(--oro)}
+h2{font-size:clamp(32px,4.5vw,44px)}
+h3{font-size:26px}
+p{margin:0 0 14px;max-width:68ch}
+.nota{color:var(--med);font-size:15px}
+.testa{display:flex;align-items:center;gap:18px;padding-block:14px;border-bottom:1px solid var(--riga);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font:600 24px var(--tit);flex:1}
+.brand img{height:40px;width:auto}
+.testa nav{display:flex;gap:4px;flex-wrap:wrap}
+.testa nav a{color:var(--med);text-decoration:none;font-weight:600;padding:10px 12px;min-height:44px;border-radius:10px}
+.testa nav a:hover{color:var(--oro)}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;border-radius:12px;border:1px solid var(--oro);background:none;color:var(--oro);font:600 17px Barlow,"Segoe UI",sans-serif;cursor:pointer;text-decoration:none}
+.bt.p{background:var(--oro);color:#17110A}
+.bt:disabled{opacity:.55;cursor:default}
+.azioni{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.eroe{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);align-items:center;gap:36px;padding-block:56px 40px}
+.eroe img{width:100%;display:block;aspect-ratio:7/5;object-fit:cover;border-radius:16px}
+.occhiello{color:var(--oro);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:14px}
+.frase{font:600 clamp(26px,3.6vw,38px)/1.2 var(--tit)}
+.sotto{color:var(--med);font-size:19px}
+.sezione{padding-block:44px;border-top:1px solid var(--riga)}
+.griglia-corsi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:22px 0}
+.carta{background:var(--su);border:1px solid var(--riga);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.carta img{width:100%;aspect-ratio:7/5;object-fit:cover;display:block}
+.carta .dentro{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.carta h3{color:var(--oro);font-size:36px;margin:0}
+.carta .titolo-corso{font:600 22px var(--tit)}
+.carta p{color:var(--med)}
+.carta .bt{margin-top:auto}
+.barra{height:10px;border-radius:9px;background:#33291A;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--oro);width:0;transition:width .4s}
+.passi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 36px;padding-left:22px;font-size:18px}
+.gratis{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:center}
+.gratis img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block}
+details.faq{border-bottom:1px solid var(--riga);padding:6px 0}
+details.faq summary{cursor:pointer;padding:14px 0;font:600 22px var(--tit);min-height:52px}
+details.faq p{color:var(--med)}
+form{display:grid;gap:16px;max-width:640px;margin-top:20px}
+.campo label,.campo legend{display:block;font-weight:600;margin-bottom:6px}
+.campo input[type=text],.campo input[type=email],.campo input[type=tel],.campo input[type=number],.campo textarea,.campo select{width:100%;background:var(--su);border:1px solid var(--riga);border-radius:10px;padding:12px;min-height:48px;font-size:17px;color:var(--ink);resize:vertical}
+fieldset.campo{border:0;padding:0;margin:0}
+.opzioni{display:flex;flex-wrap:wrap;gap:8px}
+.opzioni button{min-height:46px;padding:8px 16px;border-radius:10px;border:1px solid var(--riga);background:var(--su);color:var(--ink);cursor:pointer;font-size:16px;text-align:left}
+.opzioni button[aria-pressed=true]{background:var(--oro);color:#17110A;border-color:var(--oro);font-weight:700}
+.spunta{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start;cursor:pointer}
+.spunta input{width:22px;height:22px;accent-color:var(--oro);margin-top:2px}
+.esito-form{font-weight:700;color:var(--oro);margin-top:16px}
+.errore{color:#ff9d8a;font-weight:600}
+.lez{list-style:none;padding:0;margin:18px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.lez li button{width:100%;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:15px 0;border:0;border-bottom:1px solid var(--riga);background:none;color:inherit;text-align:left;cursor:pointer;min-height:84px;font:inherit}
+.lez b{font:700 26px/1 var(--tit);width:50px;height:50px;border-radius:50%;border:2px solid var(--riga);color:var(--oro);display:grid;place-items:center}
+.lez .ok b{background:var(--oro);border-color:var(--oro);color:#17110A}
+.lez strong{display:block;font:600 22px/1.15 var(--tit)}
+.lez small,.lez em{font-size:15px;color:var(--med);font-style:normal}
+.lez button:disabled{cursor:default;opacity:.65}
+.poster{position:relative;margin:20px 0}
+.poster img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;display:block}
+.poster .velo{position:absolute;inset:auto 14px 14px 14px;background:rgba(10,9,8,.88);border:1px solid var(--riga);border-radius:12px;padding:12px 16px}
+.due{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 44px;margin-top:26px;align-items:start}
+.eser{display:grid;gap:18px}
+.tabella{overflow-x:auto}
+.tabella table{border-collapse:collapse;width:100%}
+.tabella th,.tabella td{border:1px solid var(--riga);padding:8px;text-align:left;font-size:15px}
+.tabella input{width:100%;background:var(--su);border:0;color:var(--ink);font-size:16px;padding:6px}
+.scheda{background:var(--su);border:1px solid var(--riga);border-radius:14px;padding:20px;margin:16px 0}
+.scheda dl dt{font-weight:700;margin-top:12px}
+.scheda dl dd{margin:2px 0 0;color:var(--med);white-space:pre-wrap;overflow-wrap:anywhere}
+.fine{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;padding-top:24px;border-top:1px solid var(--riga)}
+.piede{padding-block:36px;border-top:1px solid var(--riga)}
+.piede a:not(.bt){color:var(--oro)}
+@media(max-width:860px){
+  .eroe,.gratis,.due,.lez,.passi{grid-template-columns:minmax(0,1fr)}
+  .griglia-corsi{grid-template-columns:minmax(0,1fr)}
+  .eroe{padding-block:32px}
+  .azioni .bt{flex:1 1 100%}
+  .testa nav{display:none}
+}
+img,svg{max-width:100%}
+.wa-fab svg,a[href*="wa.me"] svg{width:28px;height:28px;flex:none}

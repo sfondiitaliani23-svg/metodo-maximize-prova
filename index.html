@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Metodo Maximize, copia di prova</title>
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta name="robots" content="noindex">
+<meta http-equiv="Cache-Control" content="no-store">
+<link rel="stylesheet" href="style.css">
+<style>
+html{-webkit-text-size-adjust:100%}
+.pin p{max-width:none}
+.pin h1{color:var(--ink);font-size:clamp(40px,5.4vw,68px);max-width:14ch}
+.palco{position:relative;min-height:92vh;display:flex;flex-direction:column;padding:22px 28px 36px;background:
+  linear-gradient(90deg,rgba(10,9,8,.94) 0%,rgba(10,9,8,.72) 38%,rgba(10,9,8,.28) 68%,rgba(10,9,8,.45) 100%),
+  url("ritratto.webp") center 16%/cover no-repeat}
+.menu-pin{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px}
+.pillola{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--oro);border-radius:999px;padding:6px 14px 6px 8px;color:var(--ink);text-decoration:none;font:600 18px var(--tit)}
+.pillola img{height:28px;width:auto}
+.menu-pin nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.menu-pin nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:8px 12px}
+.menu-pin nav a:hover{color:var(--oro)}
+.dove{color:var(--med);font-size:15px}
+.palco-basso{margin-top:auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(220px,320px);gap:28px;align-items:end}
+.occhiello{margin-bottom:8px}
+.frase{font:600 clamp(28px,3.2vw,40px)/1.15 var(--tit);max-width:22ch;margin:0 0 12px}
+.sotto{max-width:36ch}
+.scheda-volante{background:rgba(23,19,13,.88);border:1px solid var(--riga);border-radius:28px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.scheda-volante img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px;display:block}
+.scheda-volante .bt{width:100%;border-radius:999px}
+.fascia{padding:64px 28px;border-top:1px solid var(--riga)}
+.fascia-testa,.fascia-corpo,.contatto,.piede-pin{max-width:1120px;margin-inline:auto}
+.fascia-testa{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;align-items:end;margin-bottom:28px}
+.fascia-testa h2,.centro h2{max-width:18ch}
+.fascia-corpo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.7fr);gap:28px;align-items:center}
+.cornice{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:22px;display:block}
+.pila{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.pila li{display:flex;align-items:baseline;gap:16px;background:rgba(23,19,13,.9);border:1px solid var(--riga);border-radius:18px;padding:14px 18px}
+.pila strong{font:700 42px/1 var(--tit);color:var(--oro);min-width:2.4ch}
+.pila span{color:var(--med);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.per-chi{max-width:1120px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);gap:36px;align-items:center}
+#per-chi h2{display:inline-block;margin-bottom:18px;padding-bottom:8px;border-bottom:3px solid var(--oro)}
+.per-chi .mestieri{display:grid;grid-template-columns:repeat(3,max-content);justify-content:start;margin:4px 0 22px;max-width:none}
+.mestieri{display:flex;flex-wrap:wrap;gap:8px;max-width:1120px;margin:22px auto 0}
+.mestieri span{border:1px solid rgba(239,195,107,.55);border-radius:999px;padding:8px 14px}
+.per-chi .pila{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.per-chi .pila li{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;min-height:96px;padding:14px 8px;border-color:rgba(239,195,107,.35)}
+.per-chi .pila strong{min-width:0;font-size:40px}
+.per-foto img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center;border-radius:22px;border:1px solid rgba(239,195,107,.45);display:block}
+.centro{text-align:center}
+.centro h2{margin-inline:auto}
+.vetri,.passi-sei,.formule,.quaderni{max-width:1120px;margin:8px auto 0;display:grid;gap:16px;text-align:left}
+.vetri,.passi-sei,.quaderni{grid-template-columns:repeat(3,minmax(0,1fr))}
+.passi-sei{list-style:none;padding:0}
+.formule-box{max-width:1180px;margin-inline:auto;padding-inline:clamp(8px,2vw,28px)}
+.formule{grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:none;align-items:stretch;padding-top:16px}
+.vetro,.quaderni article{background:rgba(23,19,13,.78);border:1px solid rgba(239,195,107,.35);border-radius:26px;padding:22px;min-width:0}
+.formula{position:relative;display:flex;flex-direction:column;min-width:0;height:100%;background:rgba(23,19,13,.78);border:1px solid rgba(239,195,107,.35);border-radius:26px;padding:26px 22px 22px}
+.vetro .n,.passi-sei b{display:block;font:700 54px/1 var(--tit);color:var(--oro);margin-bottom:8px}
+#corsi h2{display:inline-block;margin-bottom:22px;padding-bottom:8px;border-bottom:3px solid var(--oro)}
+#corsi .vetri{align-items:stretch}
+#corsi .vetro{display:flex;flex-direction:column;height:100%}
+#corsi .titolo-corso{font:700 18px/1.3 var(--tit);margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid rgba(239,195,107,.35)}
+#corsi .vetro .bt{margin-top:auto;width:100%;border-radius:999px}
+#corsi .in-evidenza,#come-funziona .in-evidenza{border-color:var(--oro);box-shadow:0 0 0 1px var(--oro),0 0 32px rgba(239,195,107,.16)}
+#come-funziona h2{display:inline-block;margin-bottom:22px;padding-bottom:8px;border-bottom:3px solid var(--oro)}
+.passi-sei{align-items:stretch}
+.passi-sei li{position:relative;display:flex;flex-direction:column;height:100%}
+.passo-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+#come-funziona .passo-top b{font:700 28px/1 var(--tit);margin:0}
+.passo-ico{width:22px;height:22px;color:var(--oro);flex:none}
+.passi-sei li:nth-child(1)::after,.passi-sei li:nth-child(2)::after,.passi-sei li:nth-child(4)::after{content:"";position:absolute;right:-13px;top:50%;width:8px;height:8px;border-top:2px solid var(--oro);border-right:2px solid var(--oro);transform:translateY(-50%) rotate(45deg);z-index:1}
+.in-arrivo{display:table;margin:32px auto 0;padding:8px 16px;border:1px solid rgba(239,195,107,.45);border-radius:999px;color:var(--med);font-size:15px}
+.formula.in-evidenza{border-color:var(--oro);box-shadow:0 0 0 1px var(--oro),0 0 32px rgba(239,195,107,.16)}
+.formula .prezzo{font:700 clamp(28px,3vw,40px)/1.05 var(--tit);color:var(--oro);margin:0 0 14px;min-height:2.15em}
+.formula .nome{font:700 28px/1 var(--tit);margin:0 0 6px}
+.etichetta{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);background:var(--oro);color:#17110A;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:5px 12px;font-size:12px;white-space:nowrap}
+.voci{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.voci li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px;font-size:15px;line-height:1.35}
+.voci li::before{content:"✓";color:var(--oro);font-weight:700}
+.formula .bt{margin-top:auto;width:100%;border-radius:999px}
+.nota-prova{margin-top:22px;text-align:left;border:1px dashed var(--oro);border-radius:16px;padding:14px 16px;background:rgba(239,195,107,.08)}
+.nota-prova p{margin:0 0 8px}
+.nota-prova p:last-child{margin:0}
+.lezione-box,.quaderni-box{max-width:1180px;margin-inline:auto;padding-inline:clamp(20px,3vw,40px)}
+.lezione-box .fascia-corpo{max-width:none}
+.lezione-box h2{max-width:16ch}
+.player-gratis{position:relative;border-radius:22px;overflow:hidden;cursor:pointer}
+.player-gratis::before{content:"";position:absolute;z-index:2;left:18px;bottom:16px;width:56px;height:56px;border-radius:50%;background:var(--oro);pointer-events:none}
+.player-gratis::after{content:"";position:absolute;z-index:2;left:38px;bottom:30px;border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent #17110A;pointer-events:none}
+.player-gratis.acceso::before,.player-gratis.acceso::after{display:none}
+.copertina-video{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;border-radius:22px}
+.player-gratis.acceso .copertina-video{display:none}
+.video-gratis{width:100%;aspect-ratio:16/9;background:#000;border-radius:22px;display:block}
+.quaderni-box h2{text-align:left;max-width:none;margin-bottom:8px}
+.quaderni-box .quaderni{max-width:none;width:100%;align-items:stretch}
+.quaderni article{display:flex;flex-direction:column;height:100%}
+.quaderni article.in-evidenza{border-color:var(--oro);box-shadow:0 0 0 1px var(--oro),0 0 32px rgba(239,195,107,.16)}
+.quaderno-testa{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:14px;align-items:start;flex:1}
+.quaderno-testa img{width:104px;aspect-ratio:210/297;object-fit:cover;object-position:top;border-radius:10px;border:1px solid rgba(239,195,107,.45);display:block}
+.quaderni h3{margin:0 0 6px;color:var(--oro);font-size:28px}
+.quaderni .sottotitolo{font:700 17px/1.25 var(--tit);margin:0 0 8px}
+.quaderni .meta{color:var(--med);font-size:14px;margin:14px 0 0}
+.quaderni .bt{margin-top:16px;width:100%;border-radius:999px}
+.testo-largo{max-width:68ch;margin-inline:auto}
+#chi-sono{padding-block:88px}
+.chi-grid{max-width:1120px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:40px;align-items:center}
+.chi-grid h2{display:inline-block;margin-bottom:18px;padding-bottom:8px;border-bottom:3px solid var(--oro)}
+.chi-grid .presentazione{color:var(--oro);font:700 22px/1.2 var(--tit);margin-bottom:16px}
+.tre-passi{background:rgba(23,19,13,.9);border:1px solid rgba(239,195,107,.45);border-radius:18px;padding:16px 18px;margin:8px 0 18px}
+.tre-passi p{margin:0}
+.pillole-passi{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pillole-passi span{border:1px solid var(--oro);color:var(--oro);border-radius:999px;padding:6px 12px;font-weight:700}
+.firma{font:700 40px/1.1 "Segoe Script","Brush Script MT",cursive;color:var(--oro);margin:8px 0 0}
+.firma small{display:block;margin-top:4px;font:600 14px/1.3 Barlow,"Segoe UI",sans-serif;color:var(--med)}
+.chi-foto{position:relative;margin:0}
+.chi-foto img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 12%;border-radius:22px;border:1px solid rgba(239,195,107,.45);display:block}
+.chi-badge{position:absolute;left:16px;right:16px;bottom:16px;background:var(--oro);color:#17110A;border-radius:14px;padding:10px 14px}
+.chi-badge strong{display:block;font:700 18px/1.2 var(--tit)}
+.chi-badge span{font-size:14px}
+.contatto{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.1fr);gap:36px;align-items:start}
+#avvisami h2,#questionario-titolare h2{display:inline-block;margin-bottom:14px;padding-bottom:8px;border-bottom:3px solid var(--oro)}
+#avvisami .contatto,#questionario-titolare .contatto{grid-template-columns:minmax(0,.85fr) minmax(320px,1.05fr);align-items:start}
+.punti-attesa{list-style:none;margin:18px 0;padding:18px 18px 6px;background:rgba(23,19,13,.78);border:1px solid rgba(239,195,107,.35);border-radius:18px}
+.punti-attesa li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;margin:0 0 12px}
+.punti-attesa li::before{content:"✓";color:var(--oro);font-weight:700}
+.scheda-modulo{background:rgba(23,19,13,.88);border:1px solid rgba(239,195,107,.45);border-radius:22px;padding:22px 22px 18px}
+#avvisami form,#questionario-titolare form{max-width:none;margin-top:0;gap:12px}
+#avvisami .campo input::placeholder,#avvisami .campo textarea::placeholder,#questionario-titolare .campo input::placeholder,#questionario-titolare .campo textarea::placeholder{color:#A89880;opacity:1}
+#form-a .coppia,#form-b .coppia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+#form-a .griglia-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#form-a .opzioni button,#form-b .opzioni button{border-radius:999px;text-align:center}
+#form-a .opzioni button[aria-pressed=true],#form-b .opzioni button[aria-pressed=true]{background:var(--oro);color:#17110A;border-color:var(--oro);font-weight:700}
+#form-b .scelte-tre{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#form-b .scelte-tre button{flex:1 1 calc(33.333% - 8px);max-width:calc(33.333% - 6px);min-width:0}
+.colonna-attesa{position:sticky;top:24px;align-self:start}
+#avvisami .bt,#questionario-titolare .bt{width:100%;border-radius:999px}
+#avvisami .spunta a:link,#avvisami .spunta a:visited,#questionario-titolare .spunta a:link,#questionario-titolare .spunta a:visited{color:var(--oro);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.pin form{max-width:none;margin-top:0}
+.pin .campo input[type=text],.pin .campo input[type=email],.pin .campo input[type=tel],.pin .campo textarea{border:0;border-radius:999px;background:#2A241C}
+.pin .campo textarea{border-radius:22px}
+.pin form .bt{width:100%;border-radius:999px}
+.piede-pin{display:block;padding-block:36px}
+.piede-colonne{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(160px,.8fr) minmax(180px,1fr);gap:36px;align-items:start;text-align:left}
+.piede-pin .pillola{margin-bottom:14px}
+.piede-pin nav{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.piede-pin .occhiello{margin:0 0 12px}
+.piede-pin a:not(.pillola){color:var(--med);text-decoration:none}
+.piede-pin a:hover{color:var(--oro)}
+.piede-pin a.sottolinea{color:var(--oro);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.partner{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0}
+.piede-social{display:flex;gap:14px;margin:16px 0 0}
+.piede-social a{color:var(--oro);display:inline-flex}
+.piede-social svg{width:22px;height:22px}
+@media(max-width:860px){
+  .palco{min-height:0;padding:16px;background:
+    linear-gradient(180deg,rgba(10,9,8,.55) 0%,rgba(10,9,8,.88) 46%,rgba(10,9,8,.94) 100%),
+    url("ritratto.webp") center 12%/cover no-repeat}
+  .menu-pin,.palco-basso,.fascia-testa,.fascia-corpo,.contatto,.vetri,.passi-sei,.formule,.quaderni,.chi-grid,.per-chi{grid-template-columns:minmax(0,1fr)}
+  .per-chi .mestieri{display:flex;grid-template-columns:none}
+  .per-chi .pila{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .per-chi .pila strong{font-size:32px}
+  .per-chi .pila span{font-size:11px;letter-spacing:.03em}
+  .passi-sei li::after{display:none}
+  .piede-colonne{grid-template-columns:minmax(0,1fr)}
+  #avvisami .contatto,#questionario-titolare .contatto{grid-template-columns:minmax(0,1fr)}
+  .colonna-attesa{position:static}
+  #form-a .coppia,#form-b .coppia{grid-template-columns:minmax(0,1fr)}
+  #form-b .scelte-tre button{flex-basis:calc(50% - 8px);max-width:calc(50% - 6px)}
+  .per-foto{max-width:420px}
+  #chi-sono{padding-block:48px}
+  .chi-foto{max-width:420px}
+  .menu-pin{justify-items:stretch;text-align:center;gap:8px}
+  .menu-pin .pillola,.dove{justify-self:center}
+  .menu-pin nav{justify-content:center;width:100%;min-width:0}
+  .menu-pin nav a{min-height:44px;flex:1 1 40%;display:inline-flex;align-items:center;justify-content:center;padding:8px 10px}
+  .sotto,.frase,.pin h1,.pin h2,.pin p{overflow-wrap:anywhere}
+  .azioni{display:flex;flex-direction:column;gap:10px}
+  .azioni .bt{width:100%;min-height:52px}
+  .pin h1{font-size:clamp(34px,9vw,46px);max-width:none}
+  .frase{font-size:clamp(24px,6.4vw,32px);max-width:none}
+  .fascia{padding:36px max(16px, env(safe-area-inset-right)) 36px max(16px, env(safe-area-inset-left))}
+  .preview-bar{font-size:15px;line-height:1.35;padding-top:max(10px, env(safe-area-inset-top));padding-left:max(16px, env(safe-area-inset-left));padding-right:max(16px, env(safe-area-inset-right))}
+  .piede-pin{padding-bottom:max(28px, calc(20px + env(safe-area-inset-bottom)))}
+  .per-chi .pila span{font-size:12px;letter-spacing:0;line-height:1.15}
+  .vetro .n{font-size:42px}
+  .scheda-modulo{padding:16px}
+  #form-a .opzioni button,#form-b .opzioni button{min-height:48px}
+}
+</style>
+</head>
+<body class="pin">
+<p class="preview-bar">Copia di prova del 27 dicembre 2026. Non è il sito pubblicato. I pagamenti sono spenti.</p>
+<main>
+  <section class="palco" id="inizio">
+    <header class="menu-pin">
+      <a class="pillola" href="#inizio"><img src="logo.png" alt=""><span>Metodo Maximize</span></a>
+      <nav aria-label="Navigazione della copia di prova">
+        <a href="#corsi">I corsi</a>
+        <a href="#come-funziona">Come funziona</a>
+        <a href="#formule">Le formule</a>
+        <a href="#faq">Domande</a>
+      </nav>
+      <span class="dove">Foggia</span>
+    </header>
+    <div class="palco-basso">
+      <div>
+        <p class="occhiello">Maximize Academy</p>
+        <h1>Metodo Maximize</h1>
+        <p class="frase">Prima stai bene tu. Poi crei la relazione. Poi impari a consigliare.</p>
+        <p class="sotto">Il percorso online di Maurizio Pizzuto, per chi lavora ogni giorno con i clienti.</p>
+        <div class="azioni">
+          <a class="bt p" href="#avvisami">Avvisami quando apre</a>
+        </div>
+      </div>
+      <aside class="scheda-volante">
+        <img src="valore-1.jpg" alt="VALORE, lezione 1">
+        <a class="bt p" href="#lezione-gratis">Guarda una lezione gratis</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="fascia" id="per-chi">
+    <div class="per-chi">
+      <div>
+        <h2>Per chi è</h2>
+        <p>Per chi ha un cliente davanti ogni giorno: barbieri, parrucchieri, estetisti, commessi, consulenti, titolari.</p>
+        <p>Per chi comincia adesso e per chi lavora da anni e vuole ritrovare il metodo.</p>
+        <div class="mestieri">
+          <span>Barbieri</span><span>Parrucchieri</span><span>Estetisti</span><span>Commessi</span><span>Consulenti</span><span>Titolari</span>
+        </div>
+        <ul class="pila" id="numeri" aria-label="I numeri del percorso">
+          <li><strong>3</strong><span>corsi</span></li>
+          <li><strong>26</strong><span>videolezioni</span></li>
+          <li><strong>3</strong><span>quaderni</span></li>
+        </ul>
+      </div>
+      <figure class="per-foto">
+        <img src="in-barberia.webp" alt="Maurizio Pizzuto al lavoro con un cliente">
+      </figure>
+    </div>
+  </section>
+
+  <section class="fascia centro" id="corsi">
+    <h2>I corsi</h2>
+    <div class="vetri">
+      <article class="vetro">
+        <span class="n">1</span>
+        <h3>BASE</h3>
+        <p class="titolo-corso">Prima stai bene tu</p>
+        <p>Otto lezioni brevi per stare bene tu, prima di occuparti dei clienti.</p>
+        <a class="bt" href="#formule">Vedi le formule</a>
+      </article>
+      <article class="vetro in-evidenza">
+        <span class="n">2</span>
+        <h3>VALORE</h3>
+        <p class="titolo-corso">Relazione con il cliente</p>
+        <p>Otto lezioni brevi per accogliere, ascoltare e creare fiducia.</p>
+        <a class="bt p" href="#lezione-gratis">Guarda la lezione gratis</a>
+      </article>
+      <article class="vetro">
+        <span class="n">3</span>
+        <h3>SERVE</h3>
+        <p class="titolo-corso">Vendere è prendersi cura</p>
+        <p>Dieci lezioni brevi per consigliare con etica, con gli esercizi da provare al lavoro.</p>
+        <a class="bt" href="#formule">Vedi le formule</a>
+      </article>
+    </div>
+    <p class="in-arrivo">Altri corsi in arrivo.</p>
+  </section>
+
+  <section class="fascia centro" id="come-funziona">
+    <h2>Come funziona</h2>
+    <ol class="passi-sei">
+      <li class="vetro"><span class="passo-top"><b>01</b><svg class="passo-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg></span><strong>Guardi</strong><p>Lezioni di due o tre minuti, dal telefono, dal tablet o dal computer.</p></li>
+      <li class="vetro"><span class="passo-top"><b>02</b><svg class="passo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.2L15.5 5.5a1.8 1.8 0 0 1 2.5 2.5L7.7 18.8 4 20z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><strong>Scrivi</strong><p>A fine lezione, domande di riflessione personale. In Start, anche una scala da 1 a 10.</p></li>
+      <li class="vetro"><span class="passo-top"><b>03</b><svg class="passo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-7-6 16-2.5-6.5L4 12z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><strong>Invii</strong><p>La lezione dopo si apre quando hai inviato gli esercizi.</p></li>
+      <li class="vetro"><span class="passo-top"><b>04</b><svg class="passo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>Prosegui</strong><p>Si continua con la lezione successiva.</p></li>
+      <li class="vetro in-evidenza"><span class="passo-top"><b>05</b><svg class="passo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v9H8l-3 3V6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><strong>Ricevi il feedback</strong><p>In Plus e Premium risponde Maurizio. In Start le risposte restano nello storico del corsista.</p></li>
+      <li class="vetro"><span class="passo-top"><b>06</b><svg class="passo-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.2 13.2 8 19l4-2 4 2-1.2-5.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><strong>Completi</strong><p>Alla fine c’è il test. L’attestato previsto è «Attestato di completamento del percorso formativo – Metodo Maximize».</p></li>
+    </ol>
+  </section>
+
+  <section class="fascia" id="lezione-gratis">
+    <div class="lezione-box">
+      <div class="fascia-corpo">
+        <div class="player-gratis">
+          <img class="copertina-video" src="valore-1.jpg" alt="">
+          <video class="video-gratis" controls playsinline preload="metadata" poster="valore-1.jpg" aria-label="VALORE, lezione 1: Senza relazione non fai nulla">
+            <source src="valore-1.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div>
+          <p class="occhiello">La lezione gratuita</p>
+          <h2>Senza relazione non fai nulla</h2>
+          <p>VALORE, lezione 1. Guardala adesso, senza pagare.</p>
+        </div>
+      </div>
+      <aside class="nota-prova">
+        <p><strong>Nota di prova, non va online.</strong></p>
+        <p>È il video già arrivato. Quando Maurizio manda il file definitivo, con intro e outro, si sostituisce questo, intero.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="fascia" id="quaderni">
+    <div class="quaderni-box">
+      <h2>I quaderni</h2>
+      <div class="quaderni">
+        <article>
+          <div class="quaderno-testa">
+            <div>
+              <h3>BASE</h3>
+              <p class="sottotitolo">Prima stai bene tu</p>
+            </div>
+            <img src="anteprime/quaderno-base.jpg" alt="Prima pagina del quaderno BASE">
+          </div>
+          <p class="meta">PDF · 12 pagine</p>
+          <a class="bt" href="quaderno-base.pdf">Apri il quaderno</a>
+        </article>
+        <article class="in-evidenza">
+          <div class="quaderno-testa">
+            <div>
+              <h3>VALORE</h3>
+              <p class="sottotitolo">Relazione con il cliente</p>
+            </div>
+            <img src="anteprime/quaderno-valore.jpg" alt="Prima pagina del quaderno VALORE">
+          </div>
+          <p class="meta">PDF · 12 pagine</p>
+          <a class="bt" href="quaderno-valore.pdf">Apri il quaderno</a>
+        </article>
+        <article>
+          <div class="quaderno-testa">
+            <div>
+              <h3>SERVE</h3>
+              <p class="sottotitolo">Vendere è prendersi cura</p>
+            </div>
+            <img src="anteprime/quaderno-serve.jpg" alt="Prima pagina del quaderno SERVE">
+          </div>
+          <p class="meta">PDF · 16 pagine</p>
+          <a class="bt" href="quaderno-serve.pdf">Apri il quaderno</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="fascia" id="chi-sono">
+    <div class="chi-grid">
+      <div>
+        <h2>Chi sono</h2>
+        <p class="presentazione">Sono Maurizio Pizzuto.</p>
+        <p>Lavoro in questo settore da oltre trent'anni, e dal 2006 ho la mia barberia a Foggia.</p>
+        <p>Un cliente che torna da anni non torna solo per il taglio. Torna perché si è costruita una relazione, fatta di risultati e di fiducia dimostrata nel tempo.</p>
+        <p>La relazione, però, comincia da te. Prima devi stare bene con te stesso. Non è egoismo, è amore per se stessi. Quando stai bene tu, puoi stare bene con i clienti, con i collaboratori e a casa.</p>
+        <p>E poi c'è l'etica. Quando consigli qualcosa non devi mai piazzare nulla: le persone se ne accorgono.</p>
+        <div class="tre-passi">
+          <p><strong>Da qui nasce Metodo Maximize. Tre passi:</strong></p>
+          <div class="pillole-passi">
+            <span>Prima tu</span>
+            <span>Poi la relazione</span>
+            <span>Poi il consiglio giusto</span>
+          </div>
+          <p>È il modo in cui lavoro, messo in ordine per chi vuole crescere nel suo mestiere, qualunque sia.</p>
+        </div>
+        <p>Gli esercizi non servono a metterti in difficoltà. Servono a farti memorizzare quello che studiamo insieme.</p>
+        <p>Ti aspetto dentro.</p>
+        <p class="firma">Maurizio Pizzuto<small>Fondatore del Metodo Maximize</small></p>
+        <p><a class="bt p" href="#formule">Scopri le formule</a></p>
+      </div>
+      <figure class="chi-foto">
+        <img src="ritratto.webp" alt="Maurizio Pizzuto">
+        <figcaption class="chi-badge"><strong>Oltre trent'anni</strong><span>Barberia dal 2006, Foggia</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="fascia" id="formule">
+    <div class="formule-box">
+    <h2>Le formule</h2>
+    <div class="formule">
+      <article class="formula">
+        <h3 class="nome">Start</h3>
+        <p class="prezzo">99 €</p>
+        <ul class="voci">
+          <li>Percorso, video, quaderni</li>
+          <li>Esercizi obbligatori</li>
+          <li>Autovalutazione, test e attestato</li>
+          <li>Gli esercizi restano allo studente</li>
+          <li>Riflessione personale a fine lezione</li>
+          <li>Scala da 1 a 10, nello storico</li>
+        </ul>
+        <a class="bt" href="#avvisami">Inizia ora</a>
+      </article>
+      <article class="formula in-evidenza">
+        <span class="etichetta">Scelta consigliata</span>
+        <h3 class="nome">Plus</h3>
+        <p class="prezzo">199 €</p>
+        <ul class="voci">
+          <li>Tutto Start</li>
+          <li>La lettura degli esercizi</li>
+          <li>Il feedback di Maurizio</li>
+        </ul>
+        <a class="bt p" href="#avvisami">Scegli Plus</a>
+      </article>
+      <article class="formula">
+        <h3 class="nome">Premium</h3>
+        <p class="prezzo">399 €</p>
+        <ul class="voci">
+          <li>Tutto Plus</li>
+          <li>Un incontro con Maurizio</li>
+        </ul>
+        <a class="bt" href="#avvisami">Scegli Premium</a>
+      </article>
+      <article class="formula">
+        <h3 class="nome">Business</h3>
+        <p class="prezzo">Su preventivo</p>
+        <ul class="voci">
+          <li>Per titolari e accessi multipli</li>
+          <li>Il titolare vede l’andamento</li>
+          <li>Non vede le risposte personali</li>
+        </ul>
+        <a class="bt" href="#questionario-titolare">Richiedi preventivo</a>
+      </article>
+    </div>
+    <p>Puoi passare a un piano superiore in qualsiasi momento pagando solo la differenza.</p>
+    <aside class="nota-prova">
+      <p><strong>Nota di prova, non va online.</strong></p>
+      <p>Prezzi ancora da confermare. Nessun pagamento in questa pagina. Il passaggio da Start a Plus è 100 €, da Plus a Premium 200 €, da Start a Premium 300 €: si calcola la differenza, qui non si incassa.</p>
+      <p>Attestato previsto: «Attestato di completamento del percorso formativo – Metodo Maximize». La dicitura si pubblica dopo il confronto con l’avvocato.</p>
+    </aside>
+    </div>
+  </section>
+
+  <section class="fascia" id="faq">
+    <div class="testo-largo">
+      <h2>Domande frequenti</h2>
+      <details class="faq"><summary>Devo essere un barbiere?</summary><p>No. Il metodo vale per chiunque lavora con i clienti. Molti esempi vengono dalla barberia, perché è il mio mestiere.</p></details>
+      <details class="faq"><summary>Quando si comincia?</summary><p>Quando vuoi. Non ci sono date: segui con i tuoi tempi.</p></details>
+      <details class="faq"><summary>Quanto dura una lezione?</summary><p>Due o tre minuti di video, più il tempo degli esercizi.</p></details>
+      <details class="faq"><summary>Gli esercizi sono obbligatori?</summary><p>Sì, per aprire la lezione dopo. È così che il metodo ti resta.</p></details>
+      <details class="faq"><summary>Chi legge le mie risposte?</summary><p>In Start restano nello storico del corsista. In Plus e Premium le legge Maurizio e risponde lui. L’intelligenza artificiale, quando sarà accesa, prepara solo una bozza: la controlla Maurizio e la manda lui.</p></details>
+      <details class="faq"><summary>Ricevo un attestato?</summary><p>Sì. La dicitura prevista è «Attestato di completamento del percorso formativo – Metodo Maximize». Si pubblica dopo il confronto con l’avvocato.</p></details>
+      <details class="faq"><summary>BASE dà consigli medici o diete?</summary><p>No. Racconta l’esperienza di Maurizio. Per la salute si parla con il medico.</p></details>
+    </div>
+  </section>
+
+  <section class="fascia" id="titolari">
+    <div class="contatto">
+      <div>
+        <h2>Spazio per i titolari</h2>
+        <p>Hai una squadra da formare? Raccontaci la tua attività.</p>
+        <h2 id="barberia-digitale">Barberia e digitale</h2>
+        <p>Perché una barberia ha bisogno di un sito che lavora: prenotazioni, contatti, fiducia. I siti li progetta M×E Barber Lab, che non è un ente di formazione.</p>
+        <p><a class="bt" href="https://maximize-academy.it/mxe">M×E Barber Lab</a></p>
+      </div>
+      <p><a class="bt p" href="#questionario-titolare">Sono un titolare</a></p>
+    </div>
+  </section>
+
+  <section class="fascia" id="avvisami">
+    <div class="contatto">
+      <div class="colonna-attesa">
+        <h2>Avvisami quando apre</h2>
+        <p>Meno di un minuto.</p>
+        <ul class="punti-attesa">
+          <li>Ti scriviamo quando Metodo Maximize apre.</li>
+          <li>Nessun impegno.</li>
+          <li>Useremo i tuoi dati solo per rispondere alla tua richiesta e avvisarti sull’apertura.</li>
+        </ul>
+        <aside class="nota-prova">
+          <p><strong>Nota di prova, non va online.</strong></p>
+          <p>In questa copia la richiesta resta solo su questo computer e non parte nessuna email.</p>
+        </aside>
+      </div>
+      <div class="scheda-modulo">
+        <form id="form-a" novalidate></form>
+        <p class="esito-form" id="esito-a" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="fascia" id="questionario-titolare">
+    <div class="contatto">
+      <div class="colonna-attesa">
+        <h2>Sono un titolare</h2>
+        <p>Hai una squadra da formare? Raccontaci la tua attività.</p>
+        <ul class="punti-attesa">
+          <li>Su preventivo.</li>
+          <li>Per titolari e accessi multipli.</li>
+          <li>Il titolare vede l’andamento. Non vede le risposte personali.</li>
+        </ul>
+        <aside class="nota-prova">
+          <p><strong>Nota di prova, non va online.</strong></p>
+          <p>In questa copia la richiesta resta solo su questo computer e non parte nessuna email.</p>
+        </aside>
+      </div>
+      <div class="scheda-modulo">
+        <form id="form-b" novalidate></form>
+        <p class="esito-form" id="esito-b" role="status"></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="fascia piede-pin">
+  <div class="piede-colonne">
+    <div>
+      <a class="pillola" href="#inizio"><img src="logo.png" alt=""><span>Metodo Maximize</span></a>
+      <p>Il percorso online di Maurizio Pizzuto, per chi lavora ogni giorno con i clienti.</p>
+      <p class="nota">© 2026 Maximize Academy S.r.l.s. · P. IVA 02147290767</p>
+      <p class="nota">Useremo i tuoi dati solo per rispondere alla tua richiesta e avvisarti sull’apertura.</p>
+    </div>
+    <nav aria-label="Collegamenti">
+      <p class="occhiello">Collegamenti</p>
+      <a href="https://wa.me/393245878724">Parla con Maurizio</a>
+      <a class="sottolinea" href="https://maximize-academy.it/privacy.html">Informativa sulla privacy</a>
+      <a class="sottolinea" href="https://maximize-academy.it/privacy.html#cookie">Cookie</a>
+      <a href="mailto:mauriziomaximize@gmail.com">Contatti</a>
+    </nav>
+    <div>
+      <p class="occhiello">Nell'ecosistema</p>
+      <p class="partner">
+        <a href="https://maximize-academy.it/sabey">Sabey Scissors</a>
+        <a href="https://maximize-academy.it/anaqa">ANAQA</a>
+        <a href="https://maximize-academy.it/mxe">M×E Barber Lab</a>
+      </p>
+      <p class="piede-social">
+        <a href="https://www.instagram.com/mauriziobarbershop_fg/" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+        <a href="https://www.tiktok.com/@mauriziobarbershop_fg" aria-label="TikTok" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg></a>
+        <a href="https://wa.me/393245878724" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5Z"/></svg></a>
+      </p>
+    </div>
+  </div>
+</footer>
+<script>
+const $ = q => document.querySelector(q);
+const el = (t, p = {}, ...f) => { const e = document.createElement(t); for (const k in p) k in e ? e[k] = p[k] : e.setAttribute(k, p[k]); e.append(...f); return e; };
+function campoTesto(nome, etichetta, tipo = 'text', obbligatorio = false, esempio = '') {
+  const input = el('input', { name: nome, type: tipo, required: obbligatorio });
+  if (esempio) input.placeholder = esempio;
+  return el('div', { className: 'campo' }, el('label', {}, etichetta + (obbligatorio ? ' *' : '')), input);
+}
+function campoArea(nome, etichetta, esempio = '') {
+  const area = el('textarea', { name: nome, rows: 2 });
+  if (esempio) area.placeholder = esempio;
+  return el('div', { className: 'campo' }, el('label', {}, etichetta), area);
+}
+function campoScelta(nome, etichetta, opzioni, obbligatorio = false, classe = '') {
+  const gruppo = el('div', { className: classe ? 'opzioni ' + classe : 'opzioni' });
+  gruppo.dataset.nome = nome;
+  opzioni.forEach(o => gruppo.append(el('button', { type: 'button', textContent: o, 'aria-pressed': 'false', onclick: e => {
+    [...gruppo.children].forEach(b => b.setAttribute('aria-pressed', b === e.currentTarget ? 'true' : 'false'));
+    gruppo.dataset.valore = o;
+    if (nome === 'maggiorenne') aggiornaGenitore();
+  }})));
+  return el('fieldset', { className: 'campo' }, el('legend', {}, etichetta + (obbligatorio ? ' *' : '')), gruppo);
+}
+function caselle() {
+  return [
+    el('label', { className: 'spunta' }, el('input', { type: 'checkbox', name: 'privacy', required: true }), el('span', {}, 'Ho letto l’', el('a', { href: 'https://maximize-academy.it/privacy.html' }, 'informativa sulla privacy'), ' *')),
+    el('label', { className: 'spunta' }, el('input', { type: 'checkbox', name: 'novita' }), el('span', {}, 'Voglio ricevere anche novità e offerte'))
+  ];
+}
+let genitoreBox;
+function aggiornaGenitore() {
+  const g = document.querySelector('[data-nome="maggiorenne"]');
+  if (!genitoreBox) return;
+  const mostra = !!(g && g.dataset.valore === 'No');
+  genitoreBox.hidden = !mostra;
+  genitoreBox.querySelectorAll('input').forEach(input => {
+    input.disabled = !mostra;
+    input.required = mostra;
+  });
+}
+genitoreBox = el('div', { hidden: true }, campoTesto('genitore_nome', 'Nome del genitore', 'text', true), campoTesto('genitore_contatto', 'Contatto del genitore', 'text', true));
+$('#form-a').replaceChildren(
+  campoTesto('nome', 'Nome e cognome', 'text', true, 'es. Mario Rossi'),
+  campoTesto('email', 'Email', 'email', true, 'es. nome@esempio.it'),
+  el('div', { className: 'coppia' },
+    campoTesto('telefono', 'Telefono (facoltativo)', 'tel', false, 'es. +39 333 1234567'),
+    campoTesto('citta', 'Città (facoltativo)', 'text', false, 'es. Foggia')),
+  campoTesto('lavoro', 'Che lavoro fai?', 'text', true, 'es. Barbiere, parrucchiere, titolare'),
+  campoScelta('interesse', 'Che cosa ti interessa di più? (facoltativo)', ['Stare bene io', 'La relazione con i clienti', 'Consigliare e vendere', 'Tutto il percorso'], false, 'griglia-2'),
+  campoScelta('maggiorenne', 'Hai più di 18 anni?', ['Sì', 'No'], true),
+  genitoreBox,
+  ...caselle(),
+  el('button', { className: 'bt p', type: 'submit' }, 'Avvisami quando apre')
+);
+aggiornaGenitore();
+$('#form-b').replaceChildren(
+  campoTesto('nome', 'Nome e cognome', 'text', true, 'es. Mario Rossi'),
+  campoTesto('attivita', 'Nome dell’attività e che cosa fate', 'text', true, 'es. Barberia Rossi, tagli e barba'),
+  el('div', { className: 'coppia' },
+    campoTesto('citta', 'Città (facoltativo)', 'text', false, 'es. Foggia'),
+    campoTesto('email', 'Email', 'email', true, 'es. nome@esempio.it')),
+  el('div', { className: 'coppia' },
+    campoTesto('telefono', 'Telefono (facoltativo)', 'tel', false, 'es. +39 333 1234567'),
+    campoTesto('anni', 'Da quanti anni è aperta l’attività? (facoltativo)', 'text', false, 'es. 5 anni')),
+  el('div', { className: 'coppia' },
+    campoTesto('persone', 'Quante persone lavorano con te? (facoltativo)', 'text', false, 'es. 3 collaboratori'),
+    campoTesto('formare', 'Quante ne vorresti formare? (facoltativo)', 'text', false, 'es. 2 persone')),
+  campoScelta('migliorare', 'Che cosa vuoi migliorare per primo? (facoltativo)', ['Accoglienza', 'Relazione con i clienti', 'Vendita', 'Organizzazione', 'Presenza online'], false, 'scelte-tre'),
+  campoScelta('proponete', 'Proponete già prodotti o servizi in più ai clienti? (facoltativo)', ['Sì', 'No']),
+  campoScelta('formazione', 'Avete già fatto formazione insieme? (facoltativo)', ['Sì', 'No']),
+  campoArea('racconto', 'Che cosa funziona bene nella tua squadra, e che cosa vorresti vedere di diverso fra sei mesi? (facoltativo)', 'In poche righe. Se hai risposto sì, puoi aggiungere come.'),
+  campoTesto('richiamato', 'Quando preferisci essere richiamato? (facoltativo)', 'text', false, 'es. Mattina 9–12 o dopo le 18'),
+  ...caselle(),
+  el('button', { className: 'bt p', type: 'submit' }, 'Invia a Maurizio')
+);
+function invio(form, esito, messaggio) {
+  form.addEventListener('submit', ev => {
+    ev.preventDefault();
+    const box = $(esito);
+    const maggiorenne = form.querySelector('[data-nome="maggiorenne"]');
+    if (maggiorenne && !maggiorenne.dataset.valore) { box.textContent = 'Indica se hai più di 18 anni.'; return; }
+    if (!form.checkValidity()) { form.reportValidity(); box.textContent = ''; return; }
+    const dati = {};
+    new FormData(form).forEach((v, k) => { dati[k] = v; });
+    form.querySelectorAll('[data-nome]').forEach(g => { if (g.dataset.valore) dati[g.dataset.nome] = g.dataset.valore; });
+    const tutte = JSON.parse(localStorage.getItem('metodo-prova-richieste') || '[]');
+    tutte.push({ t: Date.now(), dati });
+    localStorage.setItem('metodo-prova-richieste', JSON.stringify(tutte));
+    form.reset();
+    form.querySelectorAll('[aria-pressed]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    if (maggiorenne) maggiorenne.dataset.valore = '';
+    aggiornaGenitore();
+    box.textContent = messaggio;
+  });
+}
+invio($('#form-a'), '#esito-a', 'Grazie. Ti scriviamo quando Metodo Maximize apre. Nessun impegno.');
+invio($('#form-b'), '#esito-b', 'Grazie. Maurizio legge le tue risposte e ti ricontatta.');
+const videoGratis = document.querySelector('.video-gratis');
+const playerGratis = document.querySelector('.player-gratis');
+if (videoGratis && playerGratis) {
+  videoGratis.addEventListener('play', () => playerGratis.classList.add('acceso'));
+  videoGratis.addEventListener('ended', () => playerGratis.classList.remove('acceso'));
+  playerGratis.addEventListener('click', () => {
+    if (!playerGratis.classList.contains('acceso')) videoGratis.play();
+  });
+}
+</script>
+<script id="aggiorna-prova">
+(function () {
+  var host = location.hostname;
+  if (host !== '127.0.0.1' && host !== 'localhost') return;
+  var CHIAVE = 'metodo-prova-dove';
+  function leggi() {
+    try { return JSON.parse(sessionStorage.getItem(CHIAVE) || 'null'); }
+    catch (e) { return null; }
+  }
+  function campiAdesso() {
+    var campi = [];
+    document.querySelectorAll('form').forEach(function (form) {
+      Array.prototype.forEach.call(form.elements, function (el) {
+        if (!el.name || el.type === 'file' || el.type === 'submit' || el.type === 'button') return;
+        campi.push({
+          form: form.id,
+          name: el.name,
+          tipo: el.type,
+          valore: (el.type === 'checkbox' || el.type === 'radio') ? el.checked : el.value
+        });
+      });
+    });
+    return campi;
+  }
+  function scelteAdesso() {
+    var scelte = [];
+    document.querySelectorAll('[data-nome]').forEach(function (g) {
+      if (g.dataset.valore) scelte.push({ nome: g.dataset.nome, valore: g.dataset.valore });
+    });
+    return scelte;
+  }
+  function ripristina(dati) {
+    document.documentElement.style.scrollBehavior = 'auto';
+    window.scrollTo(0, dati.y || 0);
+    (dati.scelte || []).forEach(function (s) {
+      var g = document.querySelector('[data-nome="' + s.nome + '"]');
+      if (!g) return;
+      g.dataset.valore = s.valore;
+      g.querySelectorAll('button').forEach(function (b) {
+        b.setAttribute('aria-pressed', b.textContent.trim() === s.valore ? 'true' : 'false');
+      });
+    });
+    if (typeof aggiornaGenitore === 'function') aggiornaGenitore();
+    (dati.campi || []).forEach(function (c) {
+      var form = document.getElementById(c.form);
+      var el = form && form.elements.namedItem(c.name);
+      if (!el || !el.tagName) return;
+      if (c.tipo === 'checkbox' || c.tipo === 'radio') el.checked = !!c.valore;
+      else el.value = c.valore;
+    });
+  }
+  var dati = leggi();
+  if (dati && typeof dati.y === 'number' && Date.now() - dati.t < 20000) {
+    ripristina(dati);
+    window.addEventListener('load', function () { ripristina(dati); });
+  }
+  function percorsi() {
+    var lista = [location.pathname];
+    document.querySelectorAll('link[rel="stylesheet"]').forEach(function (nodo) {
+      var href = nodo.getAttribute('href');
+      if (!href || /^https?:/i.test(href)) return;
+      lista.push(new URL(href, location.href).pathname);
+    });
+    return lista;
+  }
+  function firmaTesto(testo) {
+    var h = 2166136261;
+    for (var i = 0; i < testo.length; i++) {
+      h ^= testo.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return testo.length + ':' + (h >>> 0);
+  }
+  function firme(lista) {
+    return Promise.all(lista.map(function (percorso) {
+      var url = percorso + (percorso.indexOf('?') >= 0 ? '&' : '?') + 'v=' + Date.now();
+      return fetch(url, { cache: 'no-store' }).then(function (r) {
+        if (!r.ok) throw new Error('http');
+        return r.text();
+      }).then(firmaTesto);
+    })).then(function (parti) { return parti.join('|'); });
+  }
+  var visto = '';
+  var pronto = false;
+  var blocco = false;
+  function controlla() {
+    if (blocco) return;
+    var lista = percorsi();
+    firme(lista).then(function (firma) {
+      if (!pronto) { visto = firma; pronto = true; return; }
+      if (firma === visto) return;
+      blocco = true;
+      setTimeout(function () {
+        firme(lista).then(function (ancora) {
+          if (ancora !== firma || ancora === visto) { blocco = false; return; }
+          try {
+            sessionStorage.setItem(CHIAVE, JSON.stringify({
+              y: window.scrollY, t: Date.now(), campi: campiAdesso(), scelte: scelteAdesso()
+            }));
+          } catch (e) {}
+          location.reload();
+        }).catch(function () { blocco = false; });
+      }, 400);
+    }).catch(function () {});
+  }
+  setInterval(controlla, 800);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) controlla();
+  });
+})();
+</script>
+
+</body>
+</html>
