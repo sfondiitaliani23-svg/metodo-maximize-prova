@@ -10,212 +10,188 @@
 <meta http-equiv="Cache-Control" content="no-store">
 <link rel="stylesheet" href="style.css">
 <style>
-html{-webkit-text-size-adjust:100%}
-.pin p{max-width:none}
-.pin h1{color:var(--ink);font-size:clamp(40px,5.4vw,68px);max-width:14ch}
-.palco{position:relative;min-height:92vh;display:flex;flex-direction:column;padding:22px 28px 36px;background:
-  linear-gradient(90deg,rgba(10,9,8,.94) 0%,rgba(10,9,8,.72) 38%,rgba(10,9,8,.28) 68%,rgba(10,9,8,.45) 100%),
-  url("ritratto.webp") center 16%/cover no-repeat}
-.menu-pin{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px}
-.pillola{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--oro);border-radius:999px;padding:6px 14px 6px 8px;color:var(--ink);text-decoration:none;font:600 18px var(--tit)}
-.pillola img{height:28px;width:auto}
-.menu-pin nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
-.menu-pin nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:8px 12px}
-.menu-pin nav a:hover{color:var(--oro)}
-.dove{color:var(--med);font-size:15px}
-.menu-apri,.volto-mobile,.preview-corto,.sotto-cta,.occhiello-extra{display:none}
-.menu-apri{align-items:center;gap:8px;min-height:44px;padding:0 14px 0 12px;border-radius:999px;border:1px solid rgba(239,195,107,.75);background:#0A0908;color:var(--ink);font:700 13px/1 Barlow,"Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
-.menu-apri svg{width:18px;height:14px;display:block}
-.volto-mobile{margin:0;position:relative;overflow:hidden}
-.volto-mobile img{width:100%;height:100%;object-fit:cover;object-position:center 16%;display:block}
-.palco>.preview-bar{order:-1;margin:-22px -28px 18px}
-.palco-basso{margin-top:auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(220px,320px);gap:28px;align-items:end}
-.occhiello{margin-bottom:8px}
-.frase{font:600 clamp(28px,3.2vw,40px)/1.15 var(--tit);max-width:22ch;margin:0 0 12px}
-.sotto{max-width:36ch}
-.scheda-volante{background:rgba(23,19,13,.88);border:1px solid var(--riga);border-radius:28px;padding:14px;display:flex;flex-direction:column;gap:12px}
-.scheda-volante img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px;display:block}
-.scheda-volante .bt{width:100%;border-radius:999px}
-.fascia{padding:64px 28px;border-top:1px solid var(--riga)}
-.fascia-testa,.fascia-corpo,.contatto,.piede-pin{max-width:1120px;margin-inline:auto}
-.fascia-testa{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;align-items:end;margin-bottom:28px}
-.fascia-testa h2,.centro h2{max-width:18ch}
-.fascia-corpo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.7fr);gap:28px;align-items:center}
-.cornice{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:22px;display:block}
-.pila{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
-.pila li{display:flex;align-items:baseline;gap:16px;background:rgba(23,19,13,.9);border:1px solid var(--riga);border-radius:18px;padding:14px 18px}
-.pila strong{font:700 42px/1 var(--tit);color:var(--oro);min-width:2.4ch}
-.pila span{color:var(--med);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
-.per-chi{max-width:1120px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);gap:36px;align-items:center}
-#per-chi h2{display:inline-block;margin-bottom:18px;padding-bottom:8px;border-bottom:3px solid var(--oro)}
-.per-chi .mestieri{display:grid;grid-template-columns:repeat(3,max-content);justify-content:start;margin:4px 0 22px;max-width:none}
-.mestieri{display:flex;flex-wrap:wrap;gap:8px;max-width:1120px;margin:22px auto 0}
-.mestieri span{border:1px solid rgba(239,195,107,.55);border-radius:999px;padding:8px 14px}
-.per-chi .pila{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.per-chi .pila li{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;min-height:96px;padding:14px 8px;border-color:rgba(239,195,107,.35)}
-.per-chi .pila strong{min-width:0;font-size:40px}
-.per-foto img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center;border-radius:22px;border:1px solid rgba(239,195,107,.45);display:block}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body.pin{overflow-x:clip}
+body.pin{
+  background-color:#070605;
+  background-image:
+    linear-gradient(118deg,transparent 0 42%,rgba(232,170,48,.62) 49%,rgba(232,170,48,.08) 56%,transparent 62%),
+    linear-gradient(242deg,transparent 0 38%,rgba(214,148,32,.5) 47%,transparent 56%),
+    radial-gradient(ellipse 46% 38% at 0% 100%,rgba(190,124,24,.34),transparent 62%),
+    radial-gradient(ellipse 36% 28% at 100% 0%,rgba(232,170,48,.26),transparent 58%);
+  background-attachment:fixed;
+  color:#f5f5f5;
+}
+.pin h1,.pin h2,.pin h3{color:#fff}
+.pin p{max-width:62ch}
+.pannello{width:min(1120px,calc(100% - 36px));margin:22px auto;background:#0c0c0c;border:1px solid rgba(255,255,255,.06);border-radius:28px;padding:26px 32px 40px;box-shadow:0 28px 70px rgba(0,0,0,.38)}
+.badge{display:inline-block;background:#e7b84a;color:#1a1408;font:700 11px/1 "Segoe UI",sans-serif;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:7px 10px;margin:0 0 14px}
 .centro{text-align:center}
-.centro h2{margin-inline:auto}
-.vetri,.passi-sei,.formule,.quaderni{max-width:1120px;margin:8px auto 0;display:grid;gap:16px;text-align:left}
-.vetri,.passi-sei,.quaderni{grid-template-columns:repeat(3,minmax(0,1fr))}
-.passi-sei{list-style:none;padding:0}
-.formule-box{max-width:1180px;margin-inline:auto;padding-inline:clamp(8px,2vw,28px)}
-.formule{grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:none;align-items:stretch;padding-top:16px}
-.vetro,.quaderni article{background:rgba(23,19,13,.78);border:1px solid rgba(239,195,107,.35);border-radius:26px;padding:22px;min-width:0}
-.formula{position:relative;display:flex;flex-direction:column;min-width:0;height:100%;background:rgba(23,19,13,.78);border:1px solid rgba(239,195,107,.35);border-radius:26px;padding:26px 22px 22px}
-.vetro .n,.passi-sei b{display:block;font:700 54px/1 var(--tit);color:var(--oro);margin-bottom:8px}
-#corsi h2{display:inline-block;margin-bottom:22px;padding-bottom:8px;border-bottom:3px solid var(--oro)}
-#corsi .vetri{align-items:stretch}
-#corsi .vetro{display:flex;flex-direction:column;height:100%}
-#corsi .titolo-corso{font:700 18px/1.3 var(--tit);margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid rgba(239,195,107,.35)}
-#corsi .vetro .bt{margin-top:auto;width:100%;border-radius:999px}
-#corsi .in-evidenza,#come-funziona .in-evidenza{border-color:var(--oro);box-shadow:0 0 0 1px var(--oro),0 0 32px rgba(239,195,107,.16)}
-#come-funziona h2{display:inline-block;margin-bottom:22px;padding-bottom:8px;border-bottom:3px solid var(--oro)}
-.passi-sei{align-items:stretch}
-.passi-sei li{position:relative;display:flex;flex-direction:column;height:100%}
-.passo-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-#come-funziona .passo-top b{font:700 28px/1 var(--tit);margin:0}
-.passo-ico{width:22px;height:22px;color:var(--oro);flex:none}
-.passi-sei li:nth-child(1)::after,.passi-sei li:nth-child(2)::after,.passi-sei li:nth-child(4)::after{content:"";position:absolute;right:-13px;top:50%;width:8px;height:8px;border-top:2px solid var(--oro);border-right:2px solid var(--oro);transform:translateY(-50%) rotate(45deg);z-index:1}
-.in-arrivo{display:table;margin:32px auto 0;padding:8px 16px;border:1px solid rgba(239,195,107,.45);border-radius:999px;color:var(--med);font-size:15px}
-.formula.in-evidenza{border-color:var(--oro);box-shadow:0 0 0 1px var(--oro),0 0 32px rgba(239,195,107,.16)}
-.formula .prezzo{font:700 clamp(28px,3vw,40px)/1.05 var(--tit);color:var(--oro);margin:0 0 14px;min-height:2.15em}
-.formula .nome{font:700 28px/1 var(--tit);margin:0 0 6px}
-.etichetta{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);background:var(--oro);color:#17110A;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:5px 12px;font-size:12px;white-space:nowrap}
-.voci{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-direction:column;gap:10px;flex:1}
-.voci li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px;font-size:15px;line-height:1.35}
-.voci li::before{content:"✓";color:var(--oro);font-weight:700}
-.formula .bt{margin-top:auto;width:100%;border-radius:999px}
-.nota-prova{margin-top:22px;text-align:left;border:1px dashed var(--oro);border-radius:16px;padding:14px 16px;background:rgba(239,195,107,.08)}
-.nota-prova p{margin:0 0 8px}
-.nota-prova p:last-child{margin:0}
-.lezione-box,.quaderni-box{max-width:1180px;margin-inline:auto;padding-inline:clamp(20px,3vw,40px)}
-.lezione-box .fascia-corpo{max-width:none}
-.lezione-box h2{max-width:16ch}
-.player-gratis{position:relative;border-radius:22px;overflow:hidden;cursor:pointer}
-.player-gratis::before{content:"";position:absolute;z-index:2;left:18px;bottom:16px;width:56px;height:56px;border-radius:50%;background:var(--oro);pointer-events:none}
-.player-gratis::after{content:"";position:absolute;z-index:2;left:38px;bottom:30px;border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent #17110A;pointer-events:none}
+.centro p,.centro h2{margin-inline:auto}
+.menu-pin{display:flex;align-items:center;gap:16px}
+.pillola{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.14);background:#161616;border-radius:999px;padding:6px 14px 6px 6px;color:#fff;text-decoration:none;font:650 16px/1 "Segoe UI",sans-serif}
+.pillola img{height:28px;width:28px;object-fit:contain;border-radius:8px;background:#111}
+.menu-pin nav{display:flex;justify-content:center;gap:4px;margin-left:auto}
+.menu-pin nav a{color:#d7d7d7;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:999px}
+.menu-pin nav a:hover{color:#fff}
+.dove{color:#9a9a9a;font-size:14px}
+.menu-apri{display:none;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:#161616;color:#fff;font:700 13px/1 "Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.menu-apri svg{width:18px;height:14px;display:block}
+.pin .bt{border-radius:999px;border-color:#fff;color:#111;background:#fff}
+.pin .bt.p{background:#fff;color:#111;border-color:#fff}
+.pin .bt.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.28)}
+.cta-testa{margin-left:8px;min-height:42px;padding:8px 16px}
+.preview-bar{width:min(1120px,calc(100% - 36px));margin:18px auto 0;background:transparent;color:#e7b84a;font-size:13px;font-weight:650;text-align:center;padding:0}
+.preview-corto{display:none}
+.hero{text-align:center;padding-top:34px}
+.prova-sociale{color:#cfcfcf;font-size:14px;letter-spacing:.02em;margin:22px auto 18px}
+.hero h1{font-size:clamp(40px,5.5vw,64px);max-width:12em;letter-spacing:-.03em;font-weight:750;margin:0 auto 16px;text-wrap:wrap}
+.hero .occhiello,.hero .prova-sociale,.hero .sotto,.hero .sotto-cta{text-align:center}
+.hero .sotto{color:#bdbdbd;font-size:17px;max-width:34ch;margin:0 auto 22px}
+.hero .azioni{justify-content:center}
+.sotto-cta{color:#9a9a9a;font-size:14px;margin:12px 0 0}
+.player-gratis{position:relative;margin:28px auto 0;border-radius:18px;overflow:hidden;cursor:pointer;max-width:860px;background:#000}
+.player-gratis::before{content:"";position:absolute;z-index:2;left:50%;top:50%;width:68px;height:68px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);pointer-events:none}
+.player-gratis::after{content:"";position:absolute;z-index:2;left:50%;top:50%;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #111;transform:translate(-35%,-50%);pointer-events:none}
 .player-gratis.acceso::before,.player-gratis.acceso::after{display:none}
-.copertina-video{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;border-radius:22px}
+.copertina-video{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover}
 .player-gratis.acceso .copertina-video{display:none}
-.video-gratis{width:100%;aspect-ratio:16/9;background:#000;border-radius:22px;display:block}
-.quaderni-box h2{text-align:left;max-width:none;margin-bottom:8px}
-.quaderni-box .quaderni{max-width:none;width:100%;align-items:stretch}
-.quaderni article{display:flex;flex-direction:column;height:100%}
-.quaderni article.in-evidenza{border-color:var(--oro);box-shadow:0 0 0 1px var(--oro),0 0 32px rgba(239,195,107,.16)}
-.quaderno-testa{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:14px;align-items:start;flex:1}
-.quaderno-testa img{width:104px;aspect-ratio:210/297;object-fit:cover;object-position:top;border-radius:10px;border:1px solid rgba(239,195,107,.45);display:block}
-.quaderni h3{margin:0 0 6px;color:var(--oro);font-size:28px}
-.quaderni .sottotitolo{font:700 17px/1.25 var(--tit);margin:0 0 8px}
-.quaderni .meta{color:var(--med);font-size:14px;margin:14px 0 0}
-.quaderni .bt{margin-top:16px;width:100%;border-radius:999px}
-.testo-largo{max-width:68ch;margin-inline:auto}
-#chi-sono{padding-block:88px}
-.chi-grid{max-width:1120px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:40px;align-items:center}
-.chi-grid h2{display:inline-block;margin-bottom:18px;padding-bottom:8px;border-bottom:3px solid var(--oro)}
-.chi-grid .presentazione{color:var(--oro);font:700 22px/1.2 var(--tit);margin-bottom:16px}
-.tre-passi{background:rgba(23,19,13,.9);border:1px solid rgba(239,195,107,.45);border-radius:18px;padding:16px 18px;margin:8px 0 18px}
-.tre-passi p{margin:0}
-.pillole-passi{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.pillole-passi span{border:1px solid var(--oro);color:var(--oro);border-radius:999px;padding:6px 12px;font-weight:700}
-.firma{font:700 40px/1.1 "Segoe Script","Brush Script MT",cursive;color:var(--oro);margin:8px 0 0}
-.firma small{display:block;margin-top:4px;font:600 14px/1.3 Barlow,"Segoe UI",sans-serif;color:var(--med)}
-.chi-foto{position:relative;margin:0}
-.chi-foto img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 12%;border-radius:22px;border:1px solid rgba(239,195,107,.45);display:block}
-.chi-badge{position:absolute;left:16px;right:16px;bottom:16px;background:var(--oro);color:#17110A;border-radius:14px;padding:10px 14px}
-.chi-badge strong{display:block;font:700 18px/1.2 var(--tit)}
-.chi-badge span{font-size:14px}
-.contatto{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.1fr);gap:36px;align-items:start}
-#avvisami h2,#questionario-titolare h2{display:inline-block;margin-bottom:14px;padding-bottom:8px;border-bottom:3px solid var(--oro)}
-#avvisami .contatto,#questionario-titolare .contatto{grid-template-columns:minmax(0,.85fr) minmax(320px,1.05fr);align-items:start}
-.punti-attesa{list-style:none;margin:18px 0;padding:18px 18px 6px;background:rgba(23,19,13,.78);border:1px solid rgba(239,195,107,.35);border-radius:18px}
-.punti-attesa li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;margin:0 0 12px}
-.punti-attesa li::before{content:"✓";color:var(--oro);font-weight:700}
-.scheda-modulo{background:rgba(23,19,13,.88);border:1px solid rgba(239,195,107,.45);border-radius:22px;padding:22px 22px 18px}
-#avvisami form,#questionario-titolare form{max-width:none;margin-top:0;gap:12px}
-#avvisami .campo input::placeholder,#avvisami .campo textarea::placeholder,#questionario-titolare .campo input::placeholder,#questionario-titolare .campo textarea::placeholder{color:#A89880;opacity:1}
+.video-gratis{width:100%;aspect-ratio:16/9;background:#000;display:block}
+.sotto-video{margin-top:26px}
+.sotto-video .badge{margin-bottom:12px}
+.marchi{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin:0}
+.marchi a{color:#8d8d8d;text-decoration:none;font:750 18px/1 "Segoe UI",sans-serif;letter-spacing:.04em}
+.marchi a:hover{color:#fff}
+.griglia-3,.griglia-4,.griglia-2{display:grid;gap:16px;text-align:left}
+.griglia-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.griglia-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.griglia-2{grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);align-items:center}
+.scheda{background:#141414;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:20px;min-width:0;display:flex;flex-direction:column;height:100%}
+.scheda .passo{color:#e7b84a;font:700 12px/1 "Segoe UI",sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+.scheda h3{margin:0 0 8px;font-size:26px}
+.scheda p{color:#bdbdbd;font-size:15px}
+.scheda .bt{margin-top:auto;width:100%}
+.passi-sei{list-style:none;margin:8px 0 0;padding:0}
+.passi-sei li.in-evidenza{border-color:#e7b84a}
+.mestieri{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.mestieri span{border:1px solid rgba(231,184,74,.45);border-radius:999px;padding:8px 14px;color:#f0e6cc}
+.numeri{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.numeri li{background:#141414;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px 8px;text-align:center}
+.numeri strong{display:block;font:750 36px/1 "Segoe UI",sans-serif;color:#e7b84a}
+.numeri span{color:#bdbdbd;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.per-foto img,.cornice{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px;display:block}
+.vittoria{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:center;text-align:left}
+.vittoria img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 12%;border-radius:18px;display:block}
+.citazione{font:650 clamp(22px,2.4vw,30px)/1.25 "Segoe UI",sans-serif;margin:0 0 14px}
+.firma{font:700 36px/1.1 "Segoe Script","Brush Script MT",cursive;color:#e7b84a;margin:8px 0}
+.firma small{display:block;margin-top:4px;font:600 14px/1.3 "Segoe UI",sans-serif;color:#9a9a9a}
+.pillole-passi{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.pillole-passi span{border:1px solid #e7b84a;color:#e7b84a;border-radius:999px;padding:6px 12px;font-weight:700}
+.moduli{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(240px,.75fr);gap:22px;align-items:center;text-align:left}
+.riga-modulo{display:flex;justify-content:space-between;gap:16px;align-items:center;text-decoration:none;color:inherit;background:#141414;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+.riga-modulo b{display:block;font-size:18px;color:#fff}
+.riga-modulo span span{color:#bdbdbd;font-size:14px;font-weight:400}
+.riga-modulo i{color:#e7b84a;font-style:normal;font-weight:700}
+.thumb{position:relative;border-radius:18px;overflow:hidden}
+.thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.thumb figcaption{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(0,0,0,.72);border-radius:12px;padding:10px 12px}
+.in-arrivo{display:table;margin:18px auto 0;padding:8px 16px;border:1px solid rgba(231,184,74,.45);border-radius:999px;color:#bdbdbd}
+.formula{position:relative;background:#141414;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:28px 18px 18px;display:flex;flex-direction:column;min-width:0}
+.formula.in-evidenza{border-color:#e7b84a}
+.etichetta{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);background:#e7b84a;color:#1a1408;font:700 11px/1 "Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:6px 10px;white-space:nowrap}
+.formula .nome{margin:0 0 6px;font-size:22px}
+.formula .prezzo{font:750 clamp(32px,3vw,44px)/1 "Segoe UI",sans-serif;margin:0 0 14px}
+.voci{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.voci li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px;color:#d0d0d0;font-size:15px}
+.voci li::before{content:"✓";color:#e7b84a;font-weight:700}
+.nota-prova{margin-top:22px;text-align:left;border:1px dashed rgba(231,184,74,.7);border-radius:16px;padding:14px 16px;background:rgba(231,184,74,.06)}
+.nota-prova p{margin:0 0 8px;color:#d7c7a2}
+.nota-prova p:last-child{margin:0}
+.strada{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:28px}
+.strada li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center;text-align:left}
+.strada li:nth-child(even) .strada-testo{order:-1}
+.strada h3{margin:0 0 6px}
+.quaderno-testa{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:12px;align-items:start}
+.quaderno-testa img{width:84px;aspect-ratio:210/297;object-fit:cover;object-position:top;border-radius:8px;display:block}
+.faq-griglia{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;text-align:left;align-items:start}
+details.faq{border-bottom:1px solid rgba(255,255,255,.1);padding:0}
+details.faq summary{cursor:pointer;padding:16px 0;font:650 18px/1.3 "Segoe UI",sans-serif;color:#fff}
+details.faq p{color:#bdbdbd}
+.chiusura{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(240px,.8fr);gap:28px;text-align:left;align-items:center}
+.chiusura h2{font-size:clamp(32px,4vw,52px);max-width:14ch}
+.laterale{display:flex;flex-direction:column;gap:10px}
+.laterale article{background:#141414;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px 16px}
+.laterale strong{display:block}
+.laterale span{color:#bdbdbd;font-size:14px}
+.contatto{display:grid;grid-template-columns:minmax(0,.82fr) minmax(280px,1.05fr);gap:28px;text-align:left;align-items:start}
+.colonna-attesa{position:sticky;top:18px}
+.punti-attesa{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.punti-attesa li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px}
+.punti-attesa li::before{content:"✓";color:#e7b84a;font-weight:700}
+.scheda-modulo{background:#141414;border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:22px}
+.pin .campo input[type=text],.pin .campo input[type=email],.pin .campo input[type=tel],.pin .campo textarea{border:0;border-radius:999px;background:#222;color:#fff}
+.pin .campo textarea{border-radius:18px}
+.pin .campo input::placeholder,.pin .campo textarea::placeholder{color:#9a9a9a;opacity:1}
 #form-a .coppia,#form-b .coppia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-#form-a .griglia-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-#form-a .opzioni button,#form-b .opzioni button{border-radius:999px;text-align:center}
-#form-a .opzioni button[aria-pressed=true],#form-b .opzioni button[aria-pressed=true]{background:var(--oro);color:#17110A;border-color:var(--oro);font-weight:700}
+#form-a .griglia-scelte{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 #form-b .scelte-tre{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-#form-b .scelte-tre button{flex:1 1 calc(33.333% - 8px);max-width:calc(33.333% - 6px);min-width:0}
-.colonna-attesa{position:sticky;top:24px;align-self:start}
-#avvisami .bt,#questionario-titolare .bt{width:100%;border-radius:999px}
-#avvisami .spunta a:link,#avvisami .spunta a:visited,#questionario-titolare .spunta a:link,#questionario-titolare .spunta a:visited{color:var(--oro);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.pin form{max-width:none;margin-top:0}
-.pin .campo input[type=text],.pin .campo input[type=email],.pin .campo input[type=tel],.pin .campo textarea{border:0;border-radius:999px;background:#2A241C}
-.pin .campo textarea{border-radius:22px}
-.pin form .bt{width:100%;border-radius:999px}
-.piede-pin{display:block;padding-block:36px}
-.piede-colonne{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(160px,.8fr) minmax(180px,1fr);gap:36px;align-items:start;text-align:left}
-.piede-pin .pillola{margin-bottom:14px}
+#form-b .scelte-tre button{flex:1 1 calc(33.333% - 8px);max-width:calc(33.333% - 6px)}
+#form-a .opzioni button,#form-b .opzioni button{border-radius:999px;text-align:center;background:#222;border-color:#333;color:#fff}
+#form-a .opzioni button[aria-pressed=true],#form-b .opzioni button[aria-pressed=true]{background:#e7b84a;color:#1a1408;border-color:#e7b84a}
+.pin .spunta a:link,.pin .spunta a:visited{color:#e7b84a;text-decoration:underline;text-underline-offset:3px}
+.conferma-top{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;text-align:left;align-items:center}
+.conferma-media{background:#141414;border:1px solid rgba(255,255,255,.08);border-radius:18px;overflow:hidden}
+.poster-link{position:relative;display:block}
+.poster-link img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.poster-link::before{content:"";position:absolute;left:50%;top:42%;width:58px;height:58px;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
+.poster-link::after{content:"";position:absolute;left:50%;top:42%;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #111;transform:translate(-30%,-50%)}
+.checklist{padding:16px 18px 8px}
+.checklist h3{font-size:18px;margin:0 0 8px}
+.checklist ul{list-style:none;margin:0;padding:0}
+.checklist li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;margin:0 0 8px;color:#d0d0d0}
+.checklist li::before{content:"✓";color:#e7b84a}
+.passi-quattro{margin-top:8px}
+.piede-pin{display:block}
+.piede-colonne{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(160px,.7fr) minmax(180px,.9fr);gap:28px;text-align:left}
 .piede-pin nav{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
-.piede-pin .occhiello{margin:0 0 12px}
-.piede-pin a:not(.pillola){color:var(--med);text-decoration:none}
-.piede-pin a:hover{color:var(--oro)}
-.piede-pin a.sottolinea{color:var(--oro);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.partner{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0}
+.piede-pin a:not(.pillola){color:#bdbdbd;text-decoration:none}
+.piede-pin a:hover{color:#fff}
+.piede-pin a.sottolinea{color:#e7b84a;text-decoration:underline;text-underline-offset:3px}
+.partner{display:flex;flex-wrap:wrap;gap:8px 14px;margin:0}
 .piede-social{display:flex;gap:14px;margin:16px 0 0}
-.piede-social a{color:var(--oro);display:inline-flex}
+.piede-social a{color:#e7b84a;display:inline-flex}
 .piede-social svg{width:22px;height:22px}
+.piede-base{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08)}
+.nota{color:#9a9a9a;font-size:14px}
 @media(max-width:860px){
-  .palco{min-height:0;padding:0 0 32px;background:#0A0908}
-  .palco>.preview-bar{order:1;margin:0;background:transparent;color:var(--oro);font-size:12.5px;font-weight:600;letter-spacing:.01em;padding:2px 20px 12px}
+  .pannello{width:min(100% - 20px,1120px);padding:18px 16px 28px;border-radius:22px}
+  .preview-bar{width:min(100% - 20px,1120px)}
   .preview-lungo{display:none}
-  .preview-corto,.occhiello-extra{display:inline}
-  .sotto-cta,.menu-apri{display:flex;align-items:center}
-  .volto-mobile{display:block;order:2;height:min(42vh,320px)}
-  .volto-mobile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,8,.12) 0%,rgba(10,9,8,0) 24%,rgba(10,9,8,.35) 68%,#0A0908 100%)}
-  .menu-pin{order:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:max(12px, env(safe-area-inset-top)) 16px 4px;position:relative;z-index:30;text-align:left}
-  .menu-pin .pillola{border-color:transparent;padding:0;font-size:22px;justify-self:start}
-  .menu-pin .pillola img{height:34px}
-  .dove{display:none}
-  .palco .occhiello{font-size:11.5px;letter-spacing:.06em;white-space:nowrap}
-  .menu-pin nav{display:none;position:absolute;top:calc(100% + 34px);left:16px;right:16px;flex-direction:column;align-items:stretch;gap:2px;background:#17130D;border:1px solid rgba(239,195,107,.45);border-radius:16px;padding:6px;z-index:40}
+  .preview-corto{display:inline}
+  .menu-apri{display:flex;margin-left:auto}
+  .cta-testa,.dove{display:none}
+  .menu-pin{position:relative}
+  .menu-pin nav{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;margin:0;flex-direction:column;background:#161616;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:6px;z-index:20}
   .menu-pin.aperto nav{display:flex}
-  .menu-pin nav a{display:flex;align-items:center;flex:none;width:100%;min-height:48px;justify-content:flex-start;border-radius:12px;padding:8px 14px}
-  .palco-basso{order:3;margin-top:0;padding:2px 20px 0;gap:20px}
-  .menu-pin,.palco-basso,.fascia-testa,.fascia-corpo,.contatto,.vetri,.passi-sei,.formule,.quaderni,.chi-grid,.per-chi{grid-template-columns:minmax(0,1fr)}
-  .per-chi .mestieri{display:flex;grid-template-columns:none}
-  .per-chi .pila{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .per-chi .pila strong{font-size:32px}
-  .per-chi .pila span{font-size:11px;letter-spacing:.03em}
-  .passi-sei li::after{display:none}
-  .piede-colonne{grid-template-columns:minmax(0,1fr)}
-  #avvisami .contatto,#questionario-titolare .contatto{grid-template-columns:minmax(0,1fr)}
+  .menu-pin nav a{min-height:48px;display:flex;align-items:center}
+  .griglia-3,.griglia-4,.griglia-2,.vittoria,.moduli,.faq-griglia,.chiusura,.contatto,.conferma-top,.piede-colonne,.strada li{grid-template-columns:minmax(0,1fr)}
+  .strada li:nth-child(even) .strada-testo{order:0}
+  .hero h1{font-size:26px;max-width:100%;line-height:1.12;text-wrap:wrap}
+  .hero h1 span{display:block;max-width:100%;white-space:normal;overflow-wrap:break-word}
+  .azioni{flex-direction:column}
+  .azioni .bt{width:100%}
   .colonna-attesa{position:static}
   #form-a .coppia,#form-b .coppia{grid-template-columns:minmax(0,1fr)}
   #form-b .scelte-tre button{flex-basis:calc(50% - 8px);max-width:calc(50% - 6px)}
-  .per-foto{max-width:420px}
-  #chi-sono{padding-block:48px}
-  .chi-foto{max-width:420px}
-  .sotto,.frase,.pin h1,.pin h2,.pin p{overflow-wrap:anywhere}
-  .palco h1 span{border-bottom:3px solid var(--oro);padding-bottom:1px}
-  .frase span{display:block}
-  .sotto-cta{justify-content:center;margin:12px 0 0;color:var(--med);font-size:14px}
-  .sotto-cta::before{content:"✓";color:var(--oro);font-weight:700;margin-right:8px}
-  .palco .azioni .bt::after{content:" →"}
-  .palco .azioni .bt{border-radius:14px;min-height:56px;font-weight:700}
-  .scheda-volante{margin-top:6px}
-  .azioni{display:flex;flex-direction:column;gap:10px}
-  .azioni .bt{width:100%;min-height:52px}
-  .pin h1{font-size:clamp(40px,11vw,52px);max-width:none}
-  .frase{font-size:clamp(28px,7.2vw,36px);line-height:1.12;max-width:none}
-  .fascia{padding:36px max(16px, env(safe-area-inset-right)) 36px max(16px, env(safe-area-inset-left))}
-  .preview-bar{font-size:15px;line-height:1.35;padding-top:max(10px, env(safe-area-inset-top));padding-left:max(16px, env(safe-area-inset-left));padding-right:max(16px, env(safe-area-inset-right))}
-  .piede-pin{padding-bottom:max(28px, calc(20px + env(safe-area-inset-bottom)))}
-  .per-chi .pila span{font-size:12px;letter-spacing:0;line-height:1.15}
-  .vetro .n{font-size:42px}
-  .scheda-modulo{padding:16px}
-  #form-a .opzioni button,#form-b .opzioni button{min-height:48px}
+  .piede-base{flex-direction:column;align-items:flex-start}
+  .numeri strong{font-size:28px}
 }
 </style>
 </head>
 <body class="pin">
+<p class="preview-bar"><span class="preview-lungo">Copia di prova del 27 dicembre 2026. Non è il sito pubblicato. I pagamenti sono spenti.</span><span class="preview-corto">Versione di prova · Iscrizioni in arrivo</span></p>
 <main>
-  <section class="palco" id="inizio">
+  <section class="pannello hero" id="inizio">
     <header class="menu-pin">
       <a class="pillola" href="#inizio"><img src="logo.png" alt=""><span>Metodo Maximize</span></a>
       <button class="menu-apri" type="button" aria-expanded="false" aria-controls="menu-prova">
@@ -229,37 +205,61 @@ html{-webkit-text-size-adjust:100%}
         <a href="#faq">Domande</a>
       </nav>
       <span class="dove">Foggia</span>
+      <a class="bt p cta-testa" href="#avvisami">Avvisami quando apre</a>
     </header>
-    <p class="preview-bar"><span class="preview-lungo">Copia di prova del 27 dicembre 2026. Non è il sito pubblicato. I pagamenti sono spenti.</span><span class="preview-corto">Versione di prova · Iscrizioni in arrivo</span></p>
-    <figure class="volto-mobile"><img src="ritratto.webp" alt="Maurizio Pizzuto"></figure>
-    <div class="palco-basso">
-      <div>
-        <p class="occhiello">Maximize Academy<span class="occhiello-extra"> · Il percorso online</span></p>
-        <h1>Metodo <span>Maximize</span></h1>
-        <p class="frase"><span>Prima stai bene tu.</span> <span>Poi crei la relazione.</span> <span>Poi impari a consigliare.</span></p>
-        <p class="sotto">Il percorso online di Maurizio Pizzuto, per chi lavora ogni giorno con i clienti.</p>
-        <div class="azioni">
-          <a class="bt p" href="#avvisami">Avvisami quando apre</a>
-          <p class="sotto-cta">Nessun impegno.</p>
-        </div>
-      </div>
-      <aside class="scheda-volante">
-        <img src="valore-1.jpg" alt="VALORE, lezione 1">
-        <a class="bt p" href="#lezione-gratis">Guarda una lezione gratis</a>
-      </aside>
+    <p class="prova-sociale">3 corsi · 26 videolezioni · 3 quaderni</p>
+    <h1><span>Prima stai bene tu.</span> <span>Poi crei la relazione.</span> <span>Poi impari a consigliare.</span></h1>
+    <p class="sotto">Il percorso online di Maurizio Pizzuto, per chi lavora ogni giorno con i clienti.</p>
+    <div class="azioni">
+      <a class="bt p" href="#avvisami">Avvisami quando apre</a>
+      <a class="bt ghost" href="#lezione-gratis">Guarda una lezione gratis</a>
     </div>
+    <p class="sotto-cta">Nessun impegno.</p>
+    <div class="player-gratis" id="lezione-gratis">
+      <img class="copertina-video" src="valore-1.jpg" alt="">
+      <video class="video-gratis" controls playsinline preload="metadata" poster="valore-1.jpg" aria-label="VALORE, lezione 1: Senza relazione non fai nulla">
+        <source src="valore-1.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="sotto">VALORE, lezione 1. Senza relazione non fai nulla. Guardala adesso, senza pagare.</p>
+    <div class="sotto-video">
+      <p class="badge">Nell'ecosistema</p>
+      <p class="marchi">
+        <a href="https://maximize-academy.it/sabey">Sabey</a>
+        <a href="https://maximize-academy.it/anaqa">ANAQA</a>
+        <a href="https://maximize-academy.it/mxe">M×E Barber Lab</a>
+      </p>
+    </div>
+    <aside class="nota-prova">
+      <p><strong>Nota di prova, non va online.</strong></p>
+      <p>È il video già arrivato. Quando Maurizio manda il file definitivo, con intro e outro, si sostituisce questo, intero.</p>
+    </aside>
   </section>
 
-  <section class="fascia" id="per-chi">
-    <div class="per-chi">
+  <section class="pannello centro" id="come-funziona">
+    <p class="badge">Come funziona</p>
+    <h2>Sei passi</h2>
+    <ol class="passi-sei griglia-3">
+      <li class="scheda"><span class="passo">Passo 01</span><h3>Guardi</h3><p>Lezioni di due o tre minuti, dal telefono, dal tablet o dal computer.</p><a class="bt p" href="#lezione-gratis">Guarda la lezione gratis</a></li>
+      <li class="scheda"><span class="passo">Passo 02</span><h3>Scrivi</h3><p>A fine lezione, domande di riflessione personale. In Start, anche una scala da 1 a 10.</p><a class="bt p" href="#avvisami">Avvisami quando apre</a></li>
+      <li class="scheda"><span class="passo">Passo 03</span><h3>Invii</h3><p>La lezione dopo si apre quando hai inviato gli esercizi.</p><a class="bt p" href="#avvisami">Avvisami quando apre</a></li>
+      <li class="scheda"><span class="passo">Passo 04</span><h3>Prosegui</h3><p>Si continua con la lezione successiva.</p><a class="bt p" href="#corsi">Vedi i corsi</a></li>
+      <li class="scheda in-evidenza"><span class="passo">Passo 05</span><h3>Ricevi il feedback</h3><p>In Plus e Premium risponde Maurizio. In Start le risposte restano nello storico del corsista.</p><a class="bt p" href="#formule">Vedi le formule</a></li>
+      <li class="scheda"><span class="passo">Passo 06</span><h3>Completi</h3><p>Alla fine c’è il test. L’attestato previsto è «Attestato di completamento del percorso formativo – Metodo Maximize».</p><a class="bt p" href="#formule">Vedi le formule</a></li>
+    </ol>
+  </section>
+
+  <section class="pannello" id="per-chi">
+    <div class="griglia-2">
       <div>
-        <h2>Per chi è</h2>
+        <p class="badge">Per chi è</p>
+        <h2>Per chi ha un cliente davanti ogni giorno</h2>
         <p>Per chi ha un cliente davanti ogni giorno: barbieri, parrucchieri, estetisti, commessi, consulenti, titolari.</p>
         <p>Per chi comincia adesso e per chi lavora da anni e vuole ritrovare il metodo.</p>
         <div class="mestieri">
           <span>Barbieri</span><span>Parrucchieri</span><span>Estetisti</span><span>Commessi</span><span>Consulenti</span><span>Titolari</span>
         </div>
-        <ul class="pila" id="numeri" aria-label="I numeri del percorso">
+        <ul class="numeri" aria-label="I numeri del percorso">
           <li><strong>3</strong><span>corsi</span></li>
           <li><strong>26</strong><span>videolezioni</span></li>
           <li><strong>3</strong><span>quaderni</span></li>
@@ -271,143 +271,53 @@ html{-webkit-text-size-adjust:100%}
     </div>
   </section>
 
-  <section class="fascia centro" id="corsi">
-    <h2>I corsi</h2>
-    <div class="vetri">
-      <article class="vetro">
-        <span class="n">1</span>
-        <h3>BASE</h3>
-        <p class="titolo-corso">Prima stai bene tu</p>
-        <p>Otto lezioni brevi per stare bene tu, prima di occuparti dei clienti.</p>
-        <a class="bt" href="#formule">Vedi le formule</a>
-      </article>
-      <article class="vetro in-evidenza">
-        <span class="n">2</span>
-        <h3>VALORE</h3>
-        <p class="titolo-corso">Relazione con il cliente</p>
-        <p>Otto lezioni brevi per accogliere, ascoltare e creare fiducia.</p>
-        <a class="bt p" href="#lezione-gratis">Guarda la lezione gratis</a>
-      </article>
-      <article class="vetro">
-        <span class="n">3</span>
-        <h3>SERVE</h3>
-        <p class="titolo-corso">Vendere è prendersi cura</p>
-        <p>Dieci lezioni brevi per consigliare con etica, con gli esercizi da provare al lavoro.</p>
-        <a class="bt" href="#formule">Vedi le formule</a>
-      </article>
+  <section class="pannello" id="chi-sono">
+    <p class="badge">Chi sono</p>
+    <div class="vittoria">
+      <figure>
+        <img src="ritratto.webp" alt="Maurizio Pizzuto">
+      </figure>
+      <div>
+        <h2>Sono Maurizio Pizzuto.</h2>
+        <p class="citazione">Un cliente che torna da anni non torna solo per il taglio. Torna perché si è costruita una relazione, fatta di risultati e di fiducia dimostrata nel tempo.</p>
+        <p>Lavoro in questo settore da oltre trent'anni, e dal 2006 ho la mia barberia a Foggia.</p>
+        <p>La relazione, però, comincia da te. Prima devi stare bene con te stesso. Non è egoismo, è amore per se stessi. Quando stai bene tu, puoi stare bene con i clienti, con i collaboratori e a casa.</p>
+        <p>E poi c'è l'etica. Quando consigli qualcosa non devi mai piazzare nulla: le persone se ne accorgono.</p>
+        <p><strong>Da qui nasce Metodo Maximize. Tre passi:</strong></p>
+        <div class="pillole-passi"><span>Prima tu</span><span>Poi la relazione</span><span>Poi il consiglio giusto</span></div>
+        <p>È il modo in cui lavoro, messo in ordine per chi vuole crescere nel suo mestiere, qualunque sia.</p>
+        <p>Gli esercizi non servono a metterti in difficoltà. Servono a farti memorizzare quello che studiamo insieme.</p>
+        <p>Ti aspetto dentro.</p>
+        <p class="firma">Maurizio Pizzuto<small>Barberia dal 2006, Foggia</small></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pannello centro" id="corsi">
+    <p class="badge">I corsi</p>
+    <h2>BASE, VALORE, SERVE</h2>
+    <p>Altri corsi in arrivo.</p>
+    <div class="moduli">
+      <div>
+        <a class="riga-modulo" href="#formule"><span><b>BASE</b><span>Prima stai bene tu. Otto lezioni brevi per stare bene tu, prima di occuparti dei clienti.</span></span><i>01</i></a>
+        <a class="riga-modulo" href="#lezione-gratis"><span><b>VALORE</b><span>Relazione con il cliente. Otto lezioni brevi per accogliere, ascoltare e creare fiducia.</span></span><i>02</i></a>
+        <a class="riga-modulo" href="#formule"><span><b>SERVE</b><span>Vendere è prendersi cura. Dieci lezioni brevi per consigliare con etica, con gli esercizi da provare al lavoro.</span></span><i>03</i></a>
+      </div>
+      <figure class="thumb">
+        <img src="valore-1.jpg" alt="VALORE, lezione 1">
+        <figcaption><strong>Senza relazione non fai nulla</strong><br>VALORE, lezione 1</figcaption>
+      </figure>
     </div>
     <p class="in-arrivo">Altri corsi in arrivo.</p>
   </section>
 
-  <section class="fascia centro" id="come-funziona">
-    <h2>Come funziona</h2>
-    <ol class="passi-sei">
-      <li class="vetro"><span class="passo-top"><b>01</b><svg class="passo-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg></span><strong>Guardi</strong><p>Lezioni di due o tre minuti, dal telefono, dal tablet o dal computer.</p></li>
-      <li class="vetro"><span class="passo-top"><b>02</b><svg class="passo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.2L15.5 5.5a1.8 1.8 0 0 1 2.5 2.5L7.7 18.8 4 20z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><strong>Scrivi</strong><p>A fine lezione, domande di riflessione personale. In Start, anche una scala da 1 a 10.</p></li>
-      <li class="vetro"><span class="passo-top"><b>03</b><svg class="passo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-7-6 16-2.5-6.5L4 12z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><strong>Invii</strong><p>La lezione dopo si apre quando hai inviato gli esercizi.</p></li>
-      <li class="vetro"><span class="passo-top"><b>04</b><svg class="passo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>Prosegui</strong><p>Si continua con la lezione successiva.</p></li>
-      <li class="vetro in-evidenza"><span class="passo-top"><b>05</b><svg class="passo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v9H8l-3 3V6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><strong>Ricevi il feedback</strong><p>In Plus e Premium risponde Maurizio. In Start le risposte restano nello storico del corsista.</p></li>
-      <li class="vetro"><span class="passo-top"><b>06</b><svg class="passo-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.2 13.2 8 19l4-2 4 2-1.2-5.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><strong>Completi</strong><p>Alla fine c’è il test. L’attestato previsto è «Attestato di completamento del percorso formativo – Metodo Maximize».</p></li>
-    </ol>
-  </section>
-
-  <section class="fascia" id="lezione-gratis">
-    <div class="lezione-box">
-      <div class="fascia-corpo">
-        <div class="player-gratis">
-          <img class="copertina-video" src="valore-1.jpg" alt="">
-          <video class="video-gratis" controls playsinline preload="metadata" poster="valore-1.jpg" aria-label="VALORE, lezione 1: Senza relazione non fai nulla">
-            <source src="valore-1.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div>
-          <p class="occhiello">La lezione gratuita</p>
-          <h2>Senza relazione non fai nulla</h2>
-          <p>VALORE, lezione 1. Guardala adesso, senza pagare.</p>
-        </div>
-      </div>
-      <aside class="nota-prova">
-        <p><strong>Nota di prova, non va online.</strong></p>
-        <p>È il video già arrivato. Quando Maurizio manda il file definitivo, con intro e outro, si sostituisce questo, intero.</p>
-      </aside>
+  <section class="pannello" id="formule">
+    <div class="centro">
+      <p class="badge">Le formule</p>
+      <h2>Quattro formule</h2>
+      <p>Puoi passare a un piano superiore in qualsiasi momento pagando solo la differenza.</p>
     </div>
-  </section>
-
-  <section class="fascia" id="quaderni">
-    <div class="quaderni-box">
-      <h2>I quaderni</h2>
-      <div class="quaderni">
-        <article>
-          <div class="quaderno-testa">
-            <div>
-              <h3>BASE</h3>
-              <p class="sottotitolo">Prima stai bene tu</p>
-            </div>
-            <img src="anteprime/quaderno-base.jpg" alt="Prima pagina del quaderno BASE">
-          </div>
-          <p class="meta">PDF · 12 pagine</p>
-          <a class="bt" href="quaderno-base.pdf">Apri il quaderno</a>
-        </article>
-        <article class="in-evidenza">
-          <div class="quaderno-testa">
-            <div>
-              <h3>VALORE</h3>
-              <p class="sottotitolo">Relazione con il cliente</p>
-            </div>
-            <img src="anteprime/quaderno-valore.jpg" alt="Prima pagina del quaderno VALORE">
-          </div>
-          <p class="meta">PDF · 12 pagine</p>
-          <a class="bt" href="quaderno-valore.pdf">Apri il quaderno</a>
-        </article>
-        <article>
-          <div class="quaderno-testa">
-            <div>
-              <h3>SERVE</h3>
-              <p class="sottotitolo">Vendere è prendersi cura</p>
-            </div>
-            <img src="anteprime/quaderno-serve.jpg" alt="Prima pagina del quaderno SERVE">
-          </div>
-          <p class="meta">PDF · 16 pagine</p>
-          <a class="bt" href="quaderno-serve.pdf">Apri il quaderno</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="fascia" id="chi-sono">
-    <div class="chi-grid">
-      <div>
-        <h2>Chi sono</h2>
-        <p class="presentazione">Sono Maurizio Pizzuto.</p>
-        <p>Lavoro in questo settore da oltre trent'anni, e dal 2006 ho la mia barberia a Foggia.</p>
-        <p>Un cliente che torna da anni non torna solo per il taglio. Torna perché si è costruita una relazione, fatta di risultati e di fiducia dimostrata nel tempo.</p>
-        <p>La relazione, però, comincia da te. Prima devi stare bene con te stesso. Non è egoismo, è amore per se stessi. Quando stai bene tu, puoi stare bene con i clienti, con i collaboratori e a casa.</p>
-        <p>E poi c'è l'etica. Quando consigli qualcosa non devi mai piazzare nulla: le persone se ne accorgono.</p>
-        <div class="tre-passi">
-          <p><strong>Da qui nasce Metodo Maximize. Tre passi:</strong></p>
-          <div class="pillole-passi">
-            <span>Prima tu</span>
-            <span>Poi la relazione</span>
-            <span>Poi il consiglio giusto</span>
-          </div>
-          <p>È il modo in cui lavoro, messo in ordine per chi vuole crescere nel suo mestiere, qualunque sia.</p>
-        </div>
-        <p>Gli esercizi non servono a metterti in difficoltà. Servono a farti memorizzare quello che studiamo insieme.</p>
-        <p>Ti aspetto dentro.</p>
-        <p class="firma">Maurizio Pizzuto<small>Fondatore del Metodo Maximize</small></p>
-        <p><a class="bt p" href="#formule">Scopri le formule</a></p>
-      </div>
-      <figure class="chi-foto">
-        <img src="ritratto.webp" alt="Maurizio Pizzuto">
-        <figcaption class="chi-badge"><strong>Oltre trent'anni</strong><span>Barberia dal 2006, Foggia</span></figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="fascia" id="formule">
-    <div class="formule-box">
-    <h2>Le formule</h2>
-    <div class="formule">
+    <div class="griglia-4" style="margin-top:22px">
       <article class="formula">
         <h3 class="nome">Start</h3>
         <p class="prezzo">99 €</p>
@@ -419,7 +329,7 @@ html{-webkit-text-size-adjust:100%}
           <li>Riflessione personale a fine lezione</li>
           <li>Scala da 1 a 10, nello storico</li>
         </ul>
-        <a class="bt" href="#avvisami">Inizia ora</a>
+        <a class="bt p" href="#avvisami">Avvisami quando apre</a>
       </article>
       <article class="formula in-evidenza">
         <span class="etichetta">Scelta consigliata</span>
@@ -430,7 +340,7 @@ html{-webkit-text-size-adjust:100%}
           <li>La lettura degli esercizi</li>
           <li>Il feedback di Maurizio</li>
         </ul>
-        <a class="bt p" href="#avvisami">Scegli Plus</a>
+        <a class="bt p" href="#avvisami">Avvisami quando apre</a>
       </article>
       <article class="formula">
         <h3 class="nome">Premium</h3>
@@ -439,7 +349,7 @@ html{-webkit-text-size-adjust:100%}
           <li>Tutto Plus</li>
           <li>Un incontro con Maurizio</li>
         </ul>
-        <a class="bt" href="#avvisami">Scegli Premium</a>
+        <a class="bt p" href="#avvisami">Avvisami quando apre</a>
       </article>
       <article class="formula">
         <h3 class="nome">Business</h3>
@@ -449,47 +359,118 @@ html{-webkit-text-size-adjust:100%}
           <li>Il titolare vede l’andamento</li>
           <li>Non vede le risposte personali</li>
         </ul>
-        <a class="bt" href="#questionario-titolare">Richiedi preventivo</a>
+        <a class="bt p" href="#questionario-titolare">Richiedi preventivo</a>
       </article>
     </div>
-    <p>Puoi passare a un piano superiore in qualsiasi momento pagando solo la differenza.</p>
     <aside class="nota-prova">
       <p><strong>Nota di prova, non va online.</strong></p>
       <p>Prezzi ancora da confermare. Nessun pagamento in questa pagina. Il passaggio da Start a Plus è 100 €, da Plus a Premium 200 €, da Start a Premium 300 €: si calcola la differenza, qui non si incassa.</p>
       <p>Attestato previsto: «Attestato di completamento del percorso formativo – Metodo Maximize». La dicitura si pubblica dopo il confronto con l’avvocato.</p>
     </aside>
+  </section>
+
+  <section class="pannello centro" id="percorso">
+    <p class="badge">Il percorso</p>
+    <h2>Tre corsi, in ordine</h2>
+    <ol class="strada">
+      <li>
+        <img src="in-barberia.webp" alt="Maurizio Pizzuto al lavoro con un cliente">
+        <div class="strada-testo">
+          <p class="passo" style="color:#e7b84a;letter-spacing:.12em;text-transform:uppercase;font-size:12px;font-weight:700">01 · BASE</p>
+          <h3>Prima stai bene tu</h3>
+          <p>Otto lezioni brevi per stare bene tu, prima di occuparti dei clienti.</p>
+        </div>
+      </li>
+      <li>
+        <img src="valore-1.jpg" alt="Copertina di VALORE, lezione 1">
+        <div class="strada-testo">
+          <p class="passo" style="color:#e7b84a;letter-spacing:.12em;text-transform:uppercase;font-size:12px;font-weight:700">02 · VALORE</p>
+          <h3>Relazione con il cliente</h3>
+          <p>Otto lezioni brevi per accogliere, ascoltare e creare fiducia.</p>
+        </div>
+      </li>
+      <li>
+        <img src="ritratto.webp" alt="Maurizio Pizzuto">
+        <div class="strada-testo">
+          <p class="passo" style="color:#e7b84a;letter-spacing:.12em;text-transform:uppercase;font-size:12px;font-weight:700">03 · SERVE</p>
+          <h3>Vendere è prendersi cura</h3>
+          <p>Dieci lezioni brevi per consigliare con etica, con gli esercizi da provare al lavoro.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="pannello" id="quaderni">
+    <div class="centro">
+      <p class="badge">I quaderni</p>
+      <h2>Tre quaderni</h2>
+    </div>
+    <div class="griglia-3" style="margin-top:18px">
+      <article class="scheda">
+        <div class="quaderno-testa">
+          <div><h3>BASE</h3><p>Prima stai bene tu</p></div>
+          <img src="anteprime/quaderno-base.jpg" alt="Prima pagina del quaderno BASE">
+        </div>
+        <p>PDF · 12 pagine</p>
+        <a class="bt p" href="quaderno-base.pdf">Apri il quaderno</a>
+      </article>
+      <article class="scheda in-evidenza">
+        <div class="quaderno-testa">
+          <div><h3>VALORE</h3><p>Relazione con il cliente</p></div>
+          <img src="anteprime/quaderno-valore.jpg" alt="Prima pagina del quaderno VALORE">
+        </div>
+        <p>PDF · 12 pagine</p>
+        <a class="bt p" href="quaderno-valore.pdf">Apri il quaderno</a>
+      </article>
+      <article class="scheda">
+        <div class="quaderno-testa">
+          <div><h3>SERVE</h3><p>Vendere è prendersi cura</p></div>
+          <img src="anteprime/quaderno-serve.jpg" alt="Prima pagina del quaderno SERVE">
+        </div>
+        <p>PDF · 16 pagine</p>
+        <a class="bt p" href="quaderno-serve.pdf">Apri il quaderno</a>
+      </article>
     </div>
   </section>
 
-  <section class="fascia" id="faq">
-    <div class="testo-largo">
-      <h2>Domande frequenti</h2>
-      <details class="faq"><summary>Devo essere un barbiere?</summary><p>No. Il metodo vale per chiunque lavora con i clienti. Molti esempi vengono dalla barberia, perché è il mio mestiere.</p></details>
-      <details class="faq"><summary>Quando si comincia?</summary><p>Quando vuoi. Non ci sono date: segui con i tuoi tempi.</p></details>
-      <details class="faq"><summary>Quanto dura una lezione?</summary><p>Due o tre minuti di video, più il tempo degli esercizi.</p></details>
-      <details class="faq"><summary>Gli esercizi sono obbligatori?</summary><p>Sì, per aprire la lezione dopo. È così che il metodo ti resta.</p></details>
-      <details class="faq"><summary>Chi legge le mie risposte?</summary><p>In Start restano nello storico del corsista. In Plus e Premium le legge Maurizio e risponde lui. L’intelligenza artificiale, quando sarà accesa, prepara solo una bozza: la controlla Maurizio e la manda lui.</p></details>
-      <details class="faq"><summary>Ricevo un attestato?</summary><p>Sì. La dicitura prevista è «Attestato di completamento del percorso formativo – Metodo Maximize». Si pubblica dopo il confronto con l’avvocato.</p></details>
-      <details class="faq"><summary>BASE dà consigli medici o diete?</summary><p>No. Racconta l’esperienza di Maurizio. Per la salute si parla con il medico.</p></details>
-    </div>
-  </section>
-
-  <section class="fascia" id="titolari">
-    <div class="contatto">
+  <section class="pannello" id="faq">
+    <div class="faq-griglia">
       <div>
-        <h2>Spazio per i titolari</h2>
-        <p>Hai una squadra da formare? Raccontaci la tua attività.</p>
-        <h2 id="barberia-digitale">Barberia e digitale</h2>
-        <p>Perché una barberia ha bisogno di un sito che lavora: prenotazioni, contatti, fiducia. I siti li progetta M×E Barber Lab, che non è un ente di formazione.</p>
-        <p><a class="bt" href="https://maximize-academy.it/mxe">M×E Barber Lab</a></p>
+        <p class="badge">Domande</p>
+        <h2>Domande frequenti</h2>
       </div>
-      <p><a class="bt p" href="#questionario-titolare">Sono un titolare</a></p>
+      <div>
+        <details class="faq"><summary>Devo essere un barbiere?</summary><p>No. Il metodo vale per chiunque lavora con i clienti. Molti esempi vengono dalla barberia, perché è il mio mestiere.</p></details>
+        <details class="faq"><summary>Quando si comincia?</summary><p>Quando vuoi. Non ci sono date: segui con i tuoi tempi.</p></details>
+        <details class="faq"><summary>Quanto dura una lezione?</summary><p>Due o tre minuti di video, più il tempo degli esercizi.</p></details>
+        <details class="faq"><summary>Gli esercizi sono obbligatori?</summary><p>Sì, per aprire la lezione dopo. È così che il metodo ti resta.</p></details>
+        <details class="faq"><summary>Chi legge le mie risposte?</summary><p>In Start restano nello storico del corsista. In Plus e Premium le legge Maurizio e risponde lui. L’intelligenza artificiale, quando sarà accesa, prepara solo una bozza: la controlla Maurizio e la manda lui.</p></details>
+        <details class="faq"><summary>Ricevo un attestato?</summary><p>Sì. La dicitura prevista è «Attestato di completamento del percorso formativo – Metodo Maximize». Si pubblica dopo il confronto con l’avvocato.</p></details>
+        <details class="faq"><summary>BASE dà consigli medici o diete?</summary><p>No. Racconta l’esperienza di Maurizio. Per la salute si parla con il medico.</p></details>
+      </div>
     </div>
   </section>
 
-  <section class="fascia" id="avvisami">
+  <section class="pannello" id="chiusura">
+    <div class="chiusura">
+      <div>
+        <h2>Ti aspetto dentro.</h2>
+        <p>È il modo in cui lavoro, messo in ordine per chi vuole crescere nel suo mestiere, qualunque sia.</p>
+        <a class="bt p" href="#avvisami">Avvisami quando apre</a>
+        <p class="sotto-cta">Nessun impegno.</p>
+      </div>
+      <div class="laterale">
+        <article><strong>Prima tu</strong><span>Prima stai bene tu.</span></article>
+        <article><strong>Poi la relazione</strong><span>Poi crei la relazione.</span></article>
+        <article><strong>Poi il consiglio giusto</strong><span>Poi impari a consigliare.</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pannello" id="avvisami">
     <div class="contatto">
       <div class="colonna-attesa">
+        <p class="badge">Avviso</p>
         <h2>Avvisami quando apre</h2>
         <p>Meno di un minuto.</p>
         <ul class="punti-attesa">
@@ -509,9 +490,42 @@ html{-webkit-text-size-adjust:100%}
     </div>
   </section>
 
-  <section class="fascia" id="questionario-titolare">
+  <section class="pannello" id="dopo-richiesta">
+    <div class="conferma-top">
+      <div>
+        <p class="badge" id="badge-dopo">Dopo l'avviso</p>
+        <h2 id="titolo-dopo">Ti scriviamo quando Metodo Maximize apre</h2>
+        <p id="testo-dopo">Nessun impegno. L'iscrizione non è ancora aperta.</p>
+        <a class="bt p" id="tasto-dopo" href="#avvisami">Avvisami quando apre</a>
+      </div>
+      <div class="conferma-media">
+        <a class="poster-link" href="#lezione-gratis"><img src="valore-1.jpg" alt="VALORE, lezione 1"></a>
+        <div class="checklist">
+          <h3>Che cosa succede</h3>
+          <ul>
+            <li>Ti scriviamo quando Metodo Maximize apre</li>
+            <li>Puoi guardare la lezione, senza pagare</li>
+            <li>Nessun impegno</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="centro" style="margin-top:36px" id="passi-dopo">
+      <p class="badge">Prima dell'apertura</p>
+      <h2>Quattro passi, dopo la richiesta</h2>
+    </div>
+    <div class="griglia-4 passi-quattro">
+      <article class="scheda"><span class="passo">Passo 01</span><h3>Guarda la lezione</h3><p>VALORE, lezione 1. Senza relazione non fai nulla. Guardala adesso, senza pagare.</p><a class="bt p" href="#lezione-gratis">Guarda la lezione gratis</a></article>
+      <article class="scheda"><span class="passo">Passo 02</span><h3>Controlla l'email</h3><p>Ti scriviamo quando Metodo Maximize apre.</p></article>
+      <article class="scheda"><span class="passo">Passo 03</span><h3>Se hai una squadra</h3><p>Hai una squadra da formare? Raccontaci la tua attività.</p><a class="bt p" href="#questionario-titolare">Sono un titolare</a></article>
+      <article class="scheda"><span class="passo">Passo 04</span><h3>Nessun impegno</h3><p>Useremo i tuoi dati solo per rispondere alla tua richiesta e avvisarti sull’apertura.</p></article>
+    </div>
+  </section>
+
+  <section class="pannello" id="questionario-titolare">
     <div class="contatto">
       <div class="colonna-attesa">
+        <p class="badge">Titolari</p>
         <h2>Sono un titolare</h2>
         <p>Hai una squadra da formare? Raccontaci la tua attività.</p>
         <ul class="punti-attesa">
@@ -519,6 +533,9 @@ html{-webkit-text-size-adjust:100%}
           <li>Per titolari e accessi multipli.</li>
           <li>Il titolare vede l’andamento. Non vede le risposte personali.</li>
         </ul>
+        <h2 id="barberia-digitale" style="margin-top:28px;font-size:28px">Barberia e digitale</h2>
+        <p>Perché una barberia ha bisogno di un sito che lavora: prenotazioni, contatti, fiducia. I siti li progetta M×E Barber Lab, che non è un ente di formazione.</p>
+        <p><a class="bt ghost" href="https://maximize-academy.it/mxe">M×E Barber Lab</a></p>
         <aside class="nota-prova">
           <p><strong>Nota di prova, non va online.</strong></p>
           <p>In questa copia la richiesta resta solo su questo computer e non parte nessuna email.</p>
@@ -531,13 +548,11 @@ html{-webkit-text-size-adjust:100%}
     </div>
   </section>
 </main>
-<footer class="fascia piede-pin">
+<footer class="pannello piede-pin">
   <div class="piede-colonne">
     <div>
       <a class="pillola" href="#inizio"><img src="logo.png" alt=""><span>Metodo Maximize</span></a>
       <p>Il percorso online di Maurizio Pizzuto, per chi lavora ogni giorno con i clienti.</p>
-      <p class="nota">© 2026 Maximize Academy S.r.l.s. · P. IVA 02147290767</p>
-      <p class="nota">Useremo i tuoi dati solo per rispondere alla tua richiesta e avvisarti sull’apertura.</p>
     </div>
     <nav aria-label="Collegamenti">
       <p class="occhiello">Collegamenti</p>
@@ -559,6 +574,10 @@ html{-webkit-text-size-adjust:100%}
         <a href="https://wa.me/393245878724" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5Z"/></svg></a>
       </p>
     </div>
+  </div>
+  <div class="piede-base">
+    <p class="nota">© 2026 Maximize Academy S.r.l.s. · P. IVA 02147290767</p>
+    <p class="nota">Useremo i tuoi dati solo per rispondere alla tua richiesta e avvisarti sull’apertura.</p>
   </div>
 </footer>
 <script>
@@ -609,7 +628,7 @@ $('#form-a').replaceChildren(
     campoTesto('telefono', 'Telefono (facoltativo)', 'tel', false, 'es. +39 333 1234567'),
     campoTesto('citta', 'Città (facoltativo)', 'text', false, 'es. Foggia')),
   campoTesto('lavoro', 'Che lavoro fai?', 'text', true, 'es. Barbiere, parrucchiere, titolare'),
-  campoScelta('interesse', 'Che cosa ti interessa di più? (facoltativo)', ['Stare bene io', 'La relazione con i clienti', 'Consigliare e vendere', 'Tutto il percorso'], false, 'griglia-2'),
+  campoScelta('interesse', 'Che cosa ti interessa di più? (facoltativo)', ['Stare bene io', 'La relazione con i clienti', 'Consigliare e vendere', 'Tutto il percorso'], false, 'griglia-scelte'),
   campoScelta('maggiorenne', 'Hai più di 18 anni?', ['Sì', 'No'], true),
   genitoreBox,
   ...caselle(),
@@ -658,6 +677,17 @@ function invio(form, esito, messaggio) {
 }
 invio($('#form-a'), '#esito-a', 'Grazie. Ti scriviamo quando Metodo Maximize apre. Nessun impegno.');
 invio($('#form-b'), '#esito-b', 'Grazie. Maurizio legge le tue risposte e ti ricontatta.');
+$('#form-a').addEventListener('submit', () => {
+  const esito = $('#esito-a');
+  if (!esito.textContent.startsWith('Grazie')) return;
+  $('#badge-dopo').textContent = 'Richiesta ricevuta';
+  $('#titolo-dopo').textContent = 'Grazie. Ti scriviamo quando Metodo Maximize apre.';
+  $('#testo-dopo').textContent = 'Nessun impegno.';
+  const tasto = $('#tasto-dopo');
+  tasto.textContent = 'Vedi i passi';
+  tasto.href = '#passi-dopo';
+  $('#dopo-richiesta').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
 const videoGratis = document.querySelector('.video-gratis');
 const playerGratis = document.querySelector('.player-gratis');
 if (videoGratis && playerGratis) {
@@ -794,6 +824,5 @@ if (videoGratis && playerGratis) {
   });
 })();
 </script>
-
 </body>
 </html>
